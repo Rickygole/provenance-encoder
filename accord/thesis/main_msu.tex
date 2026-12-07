@@ -71,6 +71,9 @@
 \setlength{\cftbeforetabskip}{0pt}
 \setlength{\cftbeforefigskip}{0pt}
 \renewcommand{\cftdotsep}{1}
+% Leader dots always print: the leader takes at least 2em, so a title that
+% would leave no room for dots wraps to a second line instead.
+\makeatletter\renewcommand{\cftdotfill}[1]{\leaders\hbox{$\m@th\mkern #1 mu\hbox{\cftdot}\mkern #1 mu$}\hskip 2em plus 1fill}\makeatother
 \setlength{\cftsecindent}{0.5in}
 \setlength{\cftsubsecindent}{1in}
 \setlength{\cftsecnumwidth}{0pt}
@@ -79,7 +82,7 @@
 \renewcommand{\numberline}[1]{\@cftbsnum #1\@cftasnum\@cftasnumb}
 \makeatother
 % Three-digit page numbers touched the dot leaders at the default width.
-\makeatletter\renewcommand{\@pnumwidth}{2.2em}\renewcommand{\@tocrmarg}{3.2em}\makeatother
+\makeatletter\renewcommand{\@pnumwidth}{2.2em}\renewcommand{\@tocrmarg}{4.5em}\makeatother
 % List of Tables / List of Figures entries read "Table 1 Title" / "Figure 1 Title"
 % as in the template; the number box is widened to hold the word and a two-digit
 % number, and the entries sit flush left.
@@ -342,9 +345,10 @@
 % ETD second-round edits: lists add no space of their own, so the text and
 % the heading after a list stay on the double-spaced grid.
 \setlist[itemize]{leftmargin=1.4em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
+\setlist[description]{font=\normalfont,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
 \setlist[enumerate]{leftmargin=1.4em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt,label=\arabic*.}
 % A pinned float keeps one line space above and below it, no more.
-\setlength{\intextsep}{0.5\baselineskip}
+\setlength{\intextsep}{12pt plus 2pt}
 
 % Front-matter page environment that does not reset the page counter.
 \newenvironment{frontmatterpage}{\clearpage\begingroup}{\endgroup\clearpage}

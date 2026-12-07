@@ -9,6 +9,8 @@
 %  earlier draft.
 % ============================================================================
 
+% Keeps the chapter TOC entry with its first subentries (no orphan at a page foot).
+\addtocontents{toc}{\protect\newpage}
 \chapter{Results}
 \label{ch:results}
 
@@ -756,7 +758,7 @@ $\kappa$ between $0.22$ and $0.38$: complementary marginals are not per-pair
 coherence, and this figure claims only the marginal. Post hoc descriptive.}
 \end{figure}
 
-\subsection{What the False Positives Land On}
+\subsection{What the False Positives Land on}
 \label{sec:r-ambiguity}
 
 Whether a labeller's false positives concentrate on the pairs the
@@ -889,7 +891,7 @@ rate of $0.0401$.
 Every registered gate passed and the outcome is B, no recoverable benefit. The
 prevalence-matched student reaches $0.5156$ on $G_{253}$, below both the
 same-teacher hard-label student's $0.5806$ and the reproducible-label student's
-$0.5360$ above; the paired difference against the latter is $-0.0204$ and against
+$0.5360$, reported below; the paired difference against the latter is $-0.0204$ and against
 the former $-0.0650$, and none of the four registered comparisons excludes zero.
 The ladder at $47$, $56$, and $95$ positives is flat, $0.5156$, $0.5508$, and
 $0.5073$, so the null does not turn on the prevalence chosen, and with the
@@ -1202,7 +1204,7 @@ rejection of chance.
 
 \subsection{Pairs That Share an Admission or a Subject}
 
-The check's third part answers whether the intervals above are
+The cluster-bootstrap check's third part answers whether the intervals above are
 too narrow. The $253$ pairs of $G_{253}$ come from $231$ admissions and $225$ subjects; $20$ admissions and $24$
 subjects hold more than one pair, and none holds more than $4$. Resampling whole admissions, and separately whole
 subjects, in place of single pairs gives the decontaminated ensemble upper ends of $0.6996$ and $0.6995$, against
@@ -1391,7 +1393,7 @@ Mann-Whitney test and $0.7939$ for the registered decision rule, against the
 label mixture's $0.7466$ and $0.8084$ above. Both constructions point in the same direction. The label mixture was the registered primary construction and the noise mixture the
 registered secondary one, reported here without being averaged into either floor.
 
-\subsection{Multiplicity and What Is Not Corrected For}
+\subsection{Multiplicity and What Is Not Corrected for}
 \label{sec:r-multiplicity}
 
 No multiple-comparison correction is applied anywhere in this thesis except the Bonferroni-corrected paraphrase tests of the prompt-wording confirmation; every other reported $p$
@@ -1481,6 +1483,18 @@ balanced accuracy despite the name. Matthews correlation \citep{matthews1975mcc}
 in the confusion cells and has to be checked numerically. None of this is new
 \citep{feinstein1990paradoxes,cicchetti1990resolving,delgado2019kappa}.
 
+ACCORD's stored per-pair decision and the Llama 3 8B evaluation baseline differ from zero by less
+than $0.05$, and both 95 percent bootstrap intervals contain zero (Table~\ref{tab:mcc}),
+overlapping over almost their whole length; Figure~\ref{fig:forest} is that analysis in one view.
+No claim rests on the ordering between them, and neither is distinguishable from chance on the 12
+positives. One local labeller row is: Granite 3.3 8B zero-shot rejects the null at a nominal,
+uncorrected one-sided hypergeometric $p$ of $0.0242$ on $G_{253}$ and $0.0290$ on $G_{299}$
+(Table~\ref{tab:feasgate}). That row sits exactly on its ceiling, so a percentile-bootstrap MCC
+interval adds no valid test on top of the hypergeometric one: at that flag rate almost every
+resample still flags almost every confirmed case and returns a positive MCC. The gate was not run
+on the ACCORD row, so no ceiling claim is made there. The sample-size limit concerns the 12
+positives, not the over-calling measured on the $241$ clear negatives.
+
 \begin{table}[H]
 \caption{Matthews Correlation on the 253 Non-Ambiguous Pairs}
 \centering
@@ -1496,18 +1510,6 @@ Llama 3 8B evaluation baseline & $11 + 231 = 242$ & $-0.0436$ & $-0.2337$ to $0.
 \apanote{Cells from Table~\ref{tab:systems253}. MCC (Matthews correlation coefficient) is the statistic most often recommended for imbalanced binary evaluation \citep{chicco2020mcc}, and zero is chance. Intervals are percentile bootstraps at $B = 10{,}000$ and seed 42, resampling pairs with labels fixed; both rows contain zero.}
 \label{tab:mcc}
 \end{table}
-
-ACCORD's stored per-pair decision and the Llama 3 8B evaluation baseline differ from zero by less
-than $0.05$, and both 95 percent bootstrap intervals contain zero (Table~\ref{tab:mcc}),
-overlapping over almost their whole length; Figure~\ref{fig:forest} is that analysis in one view.
-No claim rests on the ordering between them, and neither is distinguishable from chance on the 12
-positives. One local labeller row is: Granite 3.3 8B zero-shot rejects the null at a nominal,
-uncorrected one-sided hypergeometric $p$ of $0.0242$ on $G_{253}$ and $0.0290$ on $G_{299}$
-(Table~\ref{tab:feasgate}). That row sits exactly on its ceiling, so a percentile-bootstrap MCC
-interval adds no valid test on top of the hypergeometric one: at that flag rate almost every
-resample still flags almost every confirmed case and returns a positive MCC. The gate was not run
-on the ACCORD row, so no ceiling claim is made there. The sample-size limit concerns the 12
-positives, not the over-calling measured on the $241$ clear negatives.
 
 \begin{figure}[H]
 

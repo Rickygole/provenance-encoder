@@ -78,6 +78,20 @@ Matthews correlation coefficient (MCC), and average precision.
 \apanote{The four stages, numbered as in the text: (1) candidate mining, (2) weak supervision, (3) architecture, and (4) evaluation, each drawn with the verdict its check returned and stated in the research questions below. The vertical rail labelled ``the same selected exemplar'' marks shared input, not a failed check: stages $2$, $3$, and $4$ each consumed the exemplar stage $1$ selected by position.}
 \end{figure}
 
+The candidate stage carries a bug pattern observed once here, which this thesis names
+\emph{trigger-exemplar dissociation}: a mining rule whose predicate quantifies over a set of
+candidate mentions, an exemplar selector that picks from that set by position instead of
+membership, and no assertion tying the two together. The Rules 1 and 2 selector indexed
+candidates positionally (Figure~\ref{fig:exemplar}), and the pool's reported precision carried
+no trace of it, no metric comparing displayed against triggering evidence. Which mention fired
+is not recoverable, the candidate schema not recording it, but whether the displayed mentions
+could have fired is decidable from the stored action labels. Section~``\nameref{sec:r-exemplar}'' reports four readings, at $0$, $0.4364$, $0.4745$, and
+$0.9315$; counting the rebuilt pool's design rate the set supports three readings near
+$0.4$ across two substrates.
+Two further defects are argued in Chapter~\ref{ch:method}. The harm head received no term in the training objective (RQ3 below). The train and validation split was made by subject, but the gold pairs were removed from the
+training pool by row, so the subject-overlap run's training rows still share subjects with the gold set, and
+Chapter~\ref{ch:results} marks the tables that rest on that run.
+
 \begin{figure}[H]
 
 \centering
@@ -93,20 +107,6 @@ the four above. Intervals are Wilson intervals from each row's two counts, and o
 readings their own analysis limits. Rules 3 and 4 are not drawn: their triggers reference no
 action label, so a high non-opposite rate there is the rule working as designed.}
 \end{figure}
-
-The candidate stage carries a bug pattern observed once here, which this thesis names
-\textbf{trigger-exemplar dissociation}: a mining rule whose predicate quantifies over a set of
-candidate mentions, an exemplar selector that picks from that set by position instead of
-membership, and no assertion tying the two together. The Rules 1 and 2 selector indexed
-candidates positionally (Figure~\ref{fig:exemplar}), and the pool's reported precision carried
-no trace of it, no metric comparing displayed against triggering evidence. Which mention fired
-is not recoverable, the candidate schema not recording it, but whether the displayed mentions
-could have fired is decidable from the stored action labels. Section~``\nameref{sec:r-exemplar}'' reports four readings, at $0$, $0.4364$, $0.4745$, and
-$0.9315$; counting the rebuilt pool's design rate the set supports three readings near
-$0.4$ across two substrates.
-Two further defects are argued in Chapter~\ref{ch:method}. The harm head received no term in the training objective (RQ3 below). The train and validation split was made by subject, but the gold pairs were removed from the
-training pool by row, so the subject-overlap run's training rows still share subjects with the gold set, and
-Chapter~\ref{ch:results} marks the tables that rest on that run.
 
 \section{The Finding}
 \label{sec:intro-finding}
@@ -182,11 +182,11 @@ labellers. The detector's ranking null is a supporting result, and Chapter~\ref{
 the two inconclusive checks that bear on it.
 
 \begin{enumerate}
-\item \textbf{A stage-by-stage audit.} The four stage verdicts of RQ1 to RQ4 and
+\item A stage-by-stage audit. The four stage verdicts of RQ1 to RQ4 and
 Figure~\ref{fig:pipeline-status}: one not established, two unsupported, one of them by code audit, and a
 bounded null conditional on the labels, 1 or 2 targeted relabels undoing it.
 
-\item \textbf{A marginal feasibility gate that fails as a screen.} The maximum agreement
+\item A marginal feasibility gate that fails as a screen. The maximum agreement
 under fixed marginals and the minimum attainable significance of a discrete test are classical
 \citep{cohen1960kappa,tarone1990modified}; their use as a pre-training check on a
 language-model weak labeller, needing only a base rate from a small expert-labelled pilot, is
@@ -212,7 +212,7 @@ percent interval from $0.5655$ to $1.0000$. Passing it certifies nothing, $12$ o
 passed yielding a failing student. It does not predict student utility, and it treats the pilot's
 positive count as known.
 
-\item \textbf{Trigger-exemplar dissociation as a mining bug pattern}
+\item Trigger-exemplar dissociation as a mining bug pattern
 (Figure~\ref{fig:exemplar}). On a rebuilt candidate pool, the partial reimplementation Chapter~\ref{ch:method} describes, the original selector design shows
 an exemplar outside the trigger set for $41.4$ percent of Rules 1 and 2 candidates (95 percent
 interval $38.8$ to $44.1$), and the rebuild's selector gives $0$ by construction. That pool

@@ -233,7 +233,7 @@ Rule 4 fires when a drug receives a cessation action in the nursing note and is 
 extracted mention in the discharge summary, classified or not:
 \begin{multline}
 T_4(a,d) =
-\bigl(\exists\, m \in M(N_a):\ \mathrm{drug}(m) = d \wedge \mathrm{act}(m) = \textsc{cess}\bigr) \\
+\bigl[\exists\, m \in M(N_a):\ \mathrm{drug}(m) = d \wedge \mathrm{act}(m) = \textsc{cess}\bigr] \\
 \;\wedge\;
 d \notin \{\mathrm{drug}(m) : m \in M(D_a)\}.
 \end{multline}
@@ -534,12 +534,11 @@ No inter-rater reliability coefficient is available for this gold set, and none 
 from it. The binary contradiction label and the ordinal danger rating are not two independent
 pharmacist judgements: a pair that is not a contradiction has no danger by definition, so agreement
 between a positive label and a positive danger rating is an identity guaranteed by construction and
-measures nothing about annotator reliability. A second annotator would be the highest-value single addition to the work.
-
-Intra-rater agreement is not a fallback either. The two-pass protocol did not produce two
+measures nothing about annotator reliability. A second annotator would be the highest-value single addition to the work. Intra-rater agreement is not a fallback either. The two-pass protocol did not produce two
 comparable sets of judgements: the annotation file stores one final label per pair, the
 second pass overwrote the first, and no file keeps the two passes separately, so no
-reliability figure can be computed from the record. 
+reliability figure can be computed from the record.
+
 Table~\ref{tab:m-strata} introduces the evaluation strata and the symbols the rest of the thesis uses
 for them. Each stratum is fixed by annotation label and rule membership before any score is computed.
 $G_{134}$ and $G_{108}$ are subsets of $G_{299}$, and each holds half of the confirmed contradictions;
@@ -684,8 +683,9 @@ sequence below are therefore those other records, not unreported checks, apart f
 identifiers spent on those unreported scale-ladder and prospective attempts. One registration
 carries no identifier at all: the data-randomisation control was committed as a named control
 rather than into that sequence, and the table lists it without one.
+
 Every other check was specified after results were seen. None had a threshold fixed in
-advance: the feasibility gate, the ambiguous-positive reading, both tipping-point readings on the
+advance. Those checks are the feasibility gate, the ambiguous-positive reading, both tipping-point readings on the
 subject-overlap run, the public sweep decomposition, the choice of average precision as the
 bag-of-words permutation test's headline statistic, the RQ3 code audits, the rule-group
 Fisher test with its exact power, the synthetic assertion fixtures, the Monte Carlo cross-check of the minimum detectable AUROC, the subject-overlap run's threshold sweep, the
@@ -946,9 +946,8 @@ inconclusive. The ceiling moved to the simulated Mann-Whitney floor after the de
 known, and a bounded null in this thesis is bounded at $0.7466$ and no tighter. One property of that definition went unchecked when it was written down: the coverage of the
 percentile bootstrap interval at $12$ positives. It has since been measured on the same pool under
 the unstratified rule this thesis's own intervals use, at five true AUROC values from $0.50$ to
-$0.80$. A calibrated
-interval would be wider. Section~``\nameref{sec:res-rq4}'' in Chapter~\ref{ch:results} states
-what that does to the margin the bounded null rests on.
+$0.80$. Section~``\nameref{sec:res-rq4}'' in Chapter~\ref{ch:results} reports the coverage found, why a calibrated
+interval would be wider, and what that does to the margin the bounded null rests on.
 
 \subsection{Seed Variation and the Standard-Deviation Convention}
 
