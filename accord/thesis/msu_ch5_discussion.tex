@@ -95,7 +95,7 @@ reported value is an artifact of the initialiser. The rule-type head
 is confounded, its auxiliary target readable from the input features one linear
 layer away, the textbook symptom of leakage \citep{kaufman2012leakage}, which
 vacates the metric without refuting the component. The harm head is untrained, so
-its output range is not a severity score. Because the verdicts differ, RQ3
+its output range is not a severity score. Because the verdicts differ, research question 3 (RQ3)
 (Section~``\nameref{sec:m-control-rq3}'') is answered component by component.
 
 \subsection{Evaluation: A Bounded Null}
@@ -121,7 +121,7 @@ uninformative by construction at this label balance, permuting a training label 
 $1{,}132$ positives against $51$ negatives having changed only $100$ of $1{,}183$ rows
 (Section~``\nameref{sec:res-rq4}''). The reproducible retrain is therefore no evidence that
 the labels carried signal. The bound on the fourth stage is conditional on
-the labels: 1 or 2 targeted relabels lift an interval to the floor, and 3 to 6 make
+the labels: 1 or 2 targeted relabels lift an interval past the floor, and 3 to 6 make
 one exclude chance (Section~``\nameref{sec:disc-limits}''). No claim about
 mechanism or about scale is supported: this is a measurement of a pipeline under
 the conditions this project tested.
@@ -148,7 +148,7 @@ absence of evidence, not calibration.
 The step to
 Qwen 3 14B (\texttt{qwen3:14b}), the largest model this project's hardware serves
 and not frontier scale, sits inside the spread three 8B models already show, and
-nothing is concluded about scale. On an SNLI sweep under generic prompts the same
+nothing is concluded about scale. On a Stanford Natural Language Inference (SNLI) sweep under generic prompts the same
 models do not reproduce the clinical magnitude or direction, but that sweep
 changes prompt, negative type, and domain together. The repeated-call reproducibility check found stable per-item output for Llama 3 8B alone
 (Chapter~\ref{ch:results}), so a single-run public cell for any other model is one draw from
@@ -163,7 +163,7 @@ over-calling printed row falls below the public-text ceiling after $5$ relabels.
 The usual objection to a negative result in a small clinical sample is that the
 experiment was too small to see anything, and it holds for most such results. The answer
 here is a bound on what the evaluation could have seen: the detector's
-bootstrap interval on $G_{253}$ excludes an AUROC above $0.7034$ but not a
+bootstrap interval on $G_{253}$ excludes an area under the receiver operating characteristic curve (AUROC) above $0.7034$ but not a
 modestly useful model below it.
 That bound comes from a power simulation, not an empirical validation of the clinical
 instrument, and it depends on the decision rule (Section~``\nameref{sec:res-rq4}''): the
@@ -310,7 +310,7 @@ therefore cannot be confirmed, labelled, or detected under this design.
 
 \subsection{Eight Reported Measures Appear in No Pre-Registration}
 
-Chapter~\ref{ch:method}, Section~``\nameref{sec:m-prereg}'' names the eight reported measures that appear in no pre-registration. None is
+Chapter~\ref{ch:method}, Section~``\nameref{sec:m-measures}'' names the eight reported measures that appear in no pre-registration. None is
 registered or on the post hoc list of checks. Several are
 load-bearing columns read as evidence, so the freedom to choose a measure after
 seeing what it returns is not confined to the incidental parts of the tables.
@@ -369,7 +369,7 @@ interpretation is placed on it.
 
 \subsection{A Single Institution, Corpus, and Era}
 
-MIMIC-III covers admissions
+The Medical Information Mart for Intensive Care III (MIMIC-III) covers admissions
 to a single United States academic medical centre \citep{johnson2016mimic}.
 The primary cohort is a billing-code phenotype, over-including comorbid
 admissions and under-including uncoded ones, and documentation conventions,
@@ -469,7 +469,7 @@ correlation is used as the better-behaved default
 
 % Set as a longtable, not a float: at double spacing the Note below this
 % table could not fit one page and pushed body text under the folio.
-\begingroup\footnotesize\setlength{\LTpost}{-17.4pt}
+\begingroup\footnotesize\setlength{\LTpost}{-17.4pt}\setlength{\LTleft}{\fill}\setlength{\LTright}{\fill}
 \begin{longtable}{@{}>{\tblragged}p{0.26\linewidth}>{\tblragged}p{0.18\linewidth}>{\tblragged}p{0.44\linewidth}@{}}
 \caption{Internal Threats and What This Thesis Does With Each}
 \label{tab:disc-internal}\\
@@ -503,7 +503,7 @@ Rule identifier in model inputs & Moderate to severe & Shown on the rule-type he
 \addlinespace
 Extraction never validated against human annotation & Moderate to severe & Stated; extraction resolves an overlapping action mention by first-match order among the action classes, so no independent check confirms the assigned class \\
 \addlinespace
-Three of the twelve positives not settled by their own justification & Severe for the bounded null & The $3$ Rule 3 rows whose parsed dose gap exceeds $100$ percent pair a bolus against a maintenance figure; their justifications run $7$ to $15$ words and name no route, form, rate or monitoring, and the null tips after $1$ or $2$ relabels (Section~``\nameref{sec:disc-limits}'') \\
+Three of the twelve positives not settled by their own justification & Severe for the bounded null & The $3$ Rule 3 rows whose parsed dose gap exceeds $100$ percent pair a bolus against a maintenance figure; their justifications run $7$ to $15$ words and name no route, form, rate, or monitoring, and the null tips after $1$ or $2$ relabels (Section~``\nameref{sec:disc-limits}'') \\
 \end{longtable}
 \endgroup
 \apanote{Severity ranks how much a stated conclusion would change if the threat were

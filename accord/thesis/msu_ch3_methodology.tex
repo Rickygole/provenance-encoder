@@ -27,7 +27,7 @@ were met. Of the three control designs
 Chapter~\ref{ch:lit} describes, only the data-randomisation test was run, and only later
 (Chapter~\ref{ch:results}).
 
-A preceding cohort-building step extracts admissions from MIMIC-III and, for each, a paired
+A preceding cohort-building step extracts admissions from the Medical Information Mart for Intensive Care III (MIMIC-III) and, for each, a paired
 nursing note and discharge summary. On that cohort the pipeline runs the four stages
 Chapter~\ref{ch:intro} numbers: rule-based mining, weak labelling by a local
 language model, training a neural detector on those labels, and evaluation against
@@ -323,7 +323,7 @@ training relied on to absorb their noise. The pattern was established for severa
 single source used here is an instruction-tuned language model, the default cheap labeller whose
 record Chapter~\ref{ch:lit} reviews \citep{gilardi2023chatgpt}. Weak labels are training supervision here, never ground truth. The validation Chapter~\ref{ch:lit} takes from the weak-labelling literature \citep{pangakis2023validation} is run on the gold set of Section~``\nameref{sec:m-gold}.''
 
-The production labeller is Llama 3 8B \citep{grattafiori2024llama3}, run locally and presented with
+The deployed weak labeller is Llama 3 8B \citep{grattafiori2024llama3}, run locally and presented with
 each candidate's exemplar sentence pair and the identifier of the rule that generated it, asked for
 a binary judgement plus a confidence value, with a fixed template and no demonstrations or
 chain-of-thought elicitation. Neither that prompt nor the script that sent it was committed, so this description cannot be verified and the run cannot be repeated. The labelled pool is the candidate pool minus the 299 annotated pairs, disjoint at
@@ -446,13 +446,13 @@ maximum sequence length of 160 tokens, all fixed and none swept.
 Two floor baselines are trained on the identical pool and split so the comparison is like for like:
 a majority-class predictor assigning every gold row a constant score equal to the training-pool
 positive rate, and a term frequency inverse document frequency (TF-IDF) representation with at most $5{,}000$ features feeding logistic
-regression. The constant score yields an AUROC of exactly $0.5$ by construction, making it the
+regression. The constant score yields an area under the receiver operating characteristic curve (AUROC) of exactly $0.5$ by construction, making it the
 correct reference point for reading any AUROC near chance. The bag-of-words permutation test
 (pre-registered) tests the TF-IDF baseline's ranking against a label-permutation null, extends it to
 $G_{253}$ (Table~\ref{tab:m-strata} in Section~``\nameref{sec:m-gold}''), and separately fits a gold-only version of the same pipeline
 in nested cross-validation, one held-out fold per confirmed positive, with no weak-labelled row in its training data, so any signal it carries cannot come from the training-pool marginal.
 
-A third baseline is an off-the-shelf natural-language-inference model, RoBERTa-large-MNLI
+A third baseline is an off-the-shelf natural language inference (NLI) model, RoBERTa-large-MNLI
 \citep{liu2019roberta}, run offline with no fine-tuning of any kind: the mean contradiction
 probability across both premise-hypothesis orderings of the nursing and discharge sentences is its
 score (the inference-model baseline, pre-registered). Trained on none of this project's labels, weak or gold, it checks whether a general-purpose
@@ -688,14 +688,15 @@ rather than into that sequence, and the table lists it without one.
 Every other check was specified after results were seen. None had a threshold fixed in
 advance. Those checks are the feasibility gate, the ambiguous-positive reading, both tipping-point readings on the
 subject-overlap run, the public sweep decomposition, the choice of average precision as the
-bag-of-words permutation test's headline statistic, the RQ3 code audits, the rule-group
+bag-of-words permutation test's headline statistic, the code audits for research question 3 (RQ3), the rule-group
 Fisher test with its exact power, the synthetic assertion fixtures, the Monte Carlo cross-check of the minimum detectable AUROC, the subject-overlap run's threshold sweep, the
 ceiling in the bounded null's definition, and the Spearman tests.
 
 \subsection{Reported Measures That Appear in No Pre-Registration}
+\label{sec:m-measures}
 
 The lists in the preceding subsection name
-checks. Eight \emph{measures} appear in no pre-registration and are not on that list either:
+checks. Eight \emph{measures} appear in no pre-registration and are not on either list:
 Cohen's $\kappa$, expected calibration error, balanced accuracy, prevalence-adjusted bias-adjusted kappa, the odds ratio of the rule-group Fisher test, the danger rating used as a
 Spearman target, the best Matthews correlation returned by the threshold sweep, and the
 bootstrap mean. Several are load-bearing columns read as evidence: the gate table's ceiling
@@ -816,7 +817,7 @@ effects above the resolvable floor and cannot speak to effects below it.
 
 \subsection{Base-Rate Comparison for the Low-Prevalence Metrics}
 
-Balanced accuracy, the prevalence-adjusted bias-adjusted kappa, $\kappa$, and MCC depend on prevalence as well as on
+Balanced accuracy, the prevalence-adjusted bias-adjusted kappa, $\kappa$, and the Matthews correlation coefficient (MCC) depend on prevalence as well as on
 discrimination, so a value of any of them is uninterpretable without the value the same statistic
 takes for a trivial predictor on the same margins. No prevalence-dependent metric is reported alone
 here. Each hard-label MCC and $\kappa$ appears beside the ceiling the same statistic can reach on
@@ -858,7 +859,7 @@ and returns a $z$ statistic and a two-sided $p$ value.
 The sensitivity of the evaluation is a property of the evaluation set, not of any model, and
 is not a sample size justification (Section~``\nameref{sec:m-gold}''): the set was already
 fixed when every figure below was computed, and nothing here derives a required $n$ from a
-target effect. Under the null of no discrimination, the standard error of an AUROC
+target effect. Under the null of no discrimination, the standard error (SE) of an AUROC
 estimate with $n_+$ positives and $n_-$ negatives is approximated by
 \begin{equation}
 \mathrm{SE}_0 = \sqrt{\frac{n_+ + n_- + 1}{12\, n_+ n_-}} ,
@@ -871,7 +872,7 @@ only the power term takes the standard error $\mathrm{SE}(a)$ at the alternative
 a - 0.5 \geq z_{1-\alpha/2}\, \mathrm{SE}_0 + z_{1-\beta}\, \mathrm{SE}(a),
 \end{equation}
 solved for the smallest
-$a$ by search because the sampling variance behind $\mathrm{SE}(a)$ \citep{hanley1982meaning} depends on
+$a$ by search because, as \citet{hanley1982meaning} show, the sampling variance behind $\mathrm{SE}(a)$ depends on
 $a$. The two standard errors are one convention, not two approximations: at $a = 0.5$ that sampling variance
 has $Q_1 = Q_2 = 1/3$ and collapses exactly to $\mathrm{SE}_0$. Since $\mathrm{SE}(a) < \mathrm{SE}_0$ for
 every $a > 0.5$, dividing the whole effect by $\mathrm{SE}(a)$ alone instead asks it to clear a smaller

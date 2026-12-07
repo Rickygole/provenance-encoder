@@ -16,7 +16,7 @@ This chapter reports the measurements taken at each stage of the pipeline, one
 section per research question, in the order the stages run: the reading a
 competent evaluation would produce, the check that asks whether the measurement alone could have produced that
 reading, and what the check returned. Table~\ref{tab:denoms} fixes the five evaluation sets, which are not interchangeable. Every metric below carries its denominator,
-and a ratio of two counts is written as that ratio, for example $12/253$. A spread reported as $\pm$ or as SD in this chapter is a standard deviation across
+and a ratio of two counts is written as that ratio, for example $12/253$. A spread reported as $\pm$ in this chapter is a standard deviation (SD) across
 three seeds, computed under the sample convention throughout
 (Section~``\nameref{sec:m-stats}''). It is neither a standard error nor a
 confidence interval.
@@ -90,6 +90,7 @@ this sample cannot answer.
 \label{tab:confirmed}
 \centering
 \footnotesize
+\renewcommand{\arraystretch}{0.85}% keeps table and note on one page
 \begin{tabular}{@{}>{\tblragged}p{1.55in}llr>{\tblragged}p{1.35in}@{}}
 \toprule
 \textbf{Rule} & \textbf{Drug} & \textbf{Class} & \textbf{Danger} & \textbf{Conflict type} \\
@@ -260,7 +261,7 @@ it is not the defect rate of the annotated gold exemplars.
 
 A rate says how often
 the defect fired, not what it costs a number. The dissociation-cost check of
-Table~\ref{tab:m-prereg} puts that question to a public analogue: SNLI premise
+Table~\ref{tab:m-prereg} puts that question to a public analogue: Stanford Natural Language Inference (SNLI) premise
 groups stand in for candidates and a gold contradiction hypothesis for the
 trigger, pools of $8{,}000$ candidates are built at two prevalences, one at a true
 precision of $0.040125$ matched to this thesis's $12$ of $299$ and one at $0.5$, the
@@ -301,7 +302,7 @@ The stratum comparison does not depend on that rate, because Rules 3 and 4 lie o
 documented defect with their exemplar correctness assumed
 (Section~``\nameref{sec:m-candidates}''). That yields $G_{134}$ and $G_{108}$, scored under
 ``\nameref{sec:res-rq4},'' at the cost of wider intervals: 6 positives give a minimum
-detectable AUROC of $0.8258$ on $G_{134}$.
+detectable area under the receiver operating characteristic curve (AUROC) of $0.8258$ on $G_{134}$.
 
 \section{Weak Supervision}
 \label{sec:res-rq2}
@@ -390,7 +391,7 @@ The labeller's agreement is measured on an exact five-key join of the
 weak-label and gold files, one to one on all $299$ rows with identical
 pharmacist labels (the pre-registered exact-join agreement, which met its rule). On $G_{299}$ it flags
 $261$ pairs, with $11$ true positives, $250$ false positives, $1$ false negative,
-and $37$ true negatives: MCC $0.0269$ of a possible $0.0780$, one-sided
+and $37$ true negatives: a Matthews correlation coefficient (MCC) of $0.0269$ of a possible $0.0780$, one-sided
 hypergeometric $p = 0.5347$, and $0.5442$ of random re-alignments of the same
 labels do at least as well, a Monte Carlo estimate of that same null that
 agrees with the exact hypergeometric value to within simulation error. On $G_{253}$ it flags $223$ ($0.8814$), again with
@@ -568,7 +569,7 @@ ACCORD, stored per-pair decision & 11 & 1 & 223 & 18  & 0.0470 & 0.9167 \\
 Llama 3 8B evaluation baseline & 11 & 1 & 231 & 10  & 0.0455 & 0.9167 \\
 \bottomrule
 \end{tabular}
-\apanote{On $G_{253}$, 12 positives and 241 negatives. TP, FN, FP, and TN are true positive, false negative, false positive, and true negative counts. The ACCORD row is the stored per-pair decision of the subject-overlap run and not a cut at $0.5$ on the contradiction-probability score, whose values on these rows reach only $0.5528$; the cut that reproduces these cells is at about $0.3515$. The last row is a separately prompted Llama 3 8B evaluation run and is \emph{not} the weak-supervision labeller of Table~\ref{tab:marginal}, whose own calls on these pairs differ. The ACCORD row is the subject-overlap run, whose recall of 11 of 12 no decontaminated seed reaches; it is kept only because its per-pair calls are the committed ones.}
+\apanote{On $G_{253}$, 12 positives and 241 negatives. Counts are of true positives (TP), false negatives (FN), false positives (FP), and true negatives (TN). The ACCORD row is the stored per-pair decision of the subject-overlap run and not a cut at $0.5$ on the contradiction-probability score, whose values on these rows reach only $0.5528$; the cut that reproduces these cells is at about $0.3515$. The last row is a separately prompted Llama 3 8B evaluation run and is \emph{not} the weak-supervision labeller of Table~\ref{tab:marginal}, whose own calls on these pairs differ. The ACCORD row is the subject-overlap run, whose recall of 11 of 12 no decontaminated seed reaches; it is kept only because its per-pair calls are the committed ones.}
 \label{tab:systems253}
 \end{table}
 
@@ -580,7 +581,7 @@ $12/253$, at or fractionally under the precision the rules alone would reach for
 significance test for a margin this size is computed anywhere in this thesis.
 
 Three local models were run over a public-text contradiction sweep on SNLI in which the
-true positive rate was varied and each model's marginal recorded at every setting, with the same
+true prevalence was varied and each model's marginal recorded at every setting, with the same
 greedy decoding at temperature zero but generic sentence-pair prompts in place of the recovered
 clinical prompt. A post hoc decomposition of every cell's over-calling ratio into a true- and a
 false-positive-rate term, so that a labeller with a genuinely high hit rate at a low base rate is
@@ -727,7 +728,7 @@ as reproducible.
 
 
 The over-calling is not simply a standing tendency to answer yes. Asked instead whether the two
-sentences are consistent, Llama 3 8B gives yes rates that, with its contradiction rate, sum to $1.0535$, just above the line where a
+sentences are consistent, Llama 3 8B gives a yes rate that, with its contradiction rate, sums to $1.0535$, just above the line where a
 labeller reading each pair would sit, while Granite 3.3 8B sums to $0.6622$ and Qwen 3 8B to
 $0.5619$, both below it (Figure~\ref{fig:answer-polarity}). A pair can be neither contradictory nor
 consistent, and the $46$ pairs the pharmacist coded ambiguous account for part of that shortfall.
@@ -998,7 +999,7 @@ Subject-overlap run, same 253 pairs & 0.4595 & & 0.6377 & \\
 Weak labeller, 0/1 score (ref.) & 0.5185 & & & \\
 \bottomrule
 \end{tabular}
-\apanote{$G_{253}$, 12 positives and 241 negatives; bootstrap resampling uses $B = 10{,}000$ at seed 42. Average precision is the appropriate summary at this imbalance \citep{saito2015prcurve} and its no-skill line is $12/253$. The percentile bootstrap interval for the ensemble AUROC on $G_{253}$ is $0.3210$ to $0.7034$.}
+\apanote{$G_{253}$, 12 positives and 241 negatives; bootstrap resampling uses $B = 10{,}000$ at seed 42. Average precision (AP) is the appropriate summary at this imbalance \citep{saito2015prcurve} and its no-skill line is $12/253$. The percentile bootstrap interval for the ensemble AUROC on $G_{253}$ is $0.3210$ to $0.7034$.}
 \label{tab:decontam}
 \end{table}
 
@@ -1251,20 +1252,20 @@ $G_{299}$ & Control seed 2024 & 0.5282 & 0.4602 & $0.0679$  & 0.0967 & $0.7028$ 
 $G_{134}$ & Control ensemble  & 0.5469 & 0.5078 & $0.0391$  & 0.0496 & $0.7881$  & 0.4306 \\
 \bottomrule
 \end{tabular}
-\apanote{Comparisons are of the control model against ACCORD's subject-overlap run, on the same pairs, using DeLong's test for two correlated receiver operating characteristic curves \citep{delong1988comparing}. AUROC A minus AUROC B, rounded to four decimal places, does not equal the printed Diff for two of the five rows (seed 42 and seed 2024) because Diff, SE, and $z$ are computed from the unrounded scores; $z$ is Diff divided by SE in every row. The AUROC B column is ACCORD's subject-overlap run throughout; these are five comparisons of the control model against that one run, not comparisons among control configurations.}
+\apanote{Comparisons are of the control model against ACCORD's subject-overlap run, on the same pairs, using DeLong's test for two correlated receiver operating characteristic curves \citep{delong1988comparing}. AUROC A minus AUROC B, rounded to four decimal places, does not equal the printed Diff for two of the five rows (seed 42 and seed 2024) because Diff, the standard error (SE), and $z$ are computed from the unrounded scores; $z$ is Diff divided by SE in every row. The AUROC B column is ACCORD's subject-overlap run throughout; these are five comparisons of the control model against that one run, not comparisons among control configurations.}
 \label{tab:delong}
 \end{table}
 
 \subsection{Reference Baselines: Bag-of-Words and Off-the-Shelf Natural Language Inference}
 
 Table~\ref{tab:baselines} scores a bag-of-words classifier trained on the weak labels and an
-off-the-shelf NLI model trained on no label from this pipeline. Both are scored
+off-the-shelf natural language inference (NLI) model trained on no label from this pipeline. Both are scored
 on the $G_{299}$, $G_{253}$, and $G_{134}$ sets the detector is scored on,
-alongside a majority-class predictor that fixes the no-skill line for average precision. In Table~\ref{tab:baselines}, TF-IDF plus logistic regression has a descriptively higher AUROC than every
+alongside a majority-class predictor that fixes the no-skill line for average precision. In Table~\ref{tab:baselines}, term frequency inverse document frequency (TF-IDF) plus logistic regression has a descriptively higher AUROC than every
 $G_{299}$ and $G_{134}$ neural configuration in Table~\ref{tab:control299}, an
 ordering no test here resolves, and puts $2$ true contradictions in its top
 15 on both sets. The same fitted classifier was also scored on $G_{253}$:
-AUROC $0.5730$, AP $0.1651$, against a no-skill line of $0.0474$. The
+AUROC $0.5730$, average precision (AP) $0.1651$, against a no-skill line of $0.0474$. The
 pre-registered bag-of-words permutation test (one-sided, 10,000 draws against the
 gold labels, scores held fixed) gives this baseline's average precision
 $p = 0.0109$ on $G_{299}$ and
@@ -1485,7 +1486,7 @@ The Matthews correlations of ACCORD's stored per-pair decision and of the Llama 
 than $0.05$, and both 95 percent bootstrap intervals contain zero (Table~\ref{tab:mcc}),
 overlapping over almost their whole length; Figure~\ref{fig:forest} is that analysis in one view.
 No claim rests on the ordering between them, and neither is distinguishable from chance on the 12
-positives. One local labeller row is distinguishable: Granite 3.3 8B zero-shot rejects the null at a nominal,
+positives. One local labeller configuration is distinguishable: Granite 3.3 8B zero-shot rejects the null at a nominal,
 uncorrected one-sided hypergeometric $p$ of $0.0242$ on $G_{253}$ and $0.0290$ on $G_{299}$
 (Table~\ref{tab:feasgate}). That row sits exactly on its ceiling, so a percentile-bootstrap MCC
 interval adds no valid test on top of the hypergeometric one: at that flag rate almost every
