@@ -80,7 +80,7 @@ Correcting a marginal this biased needs gold labels on the same distribution
 \citep{forman2008quantifying,egami2023surrogates}, which a workflow built to avoid annotation
 \citep{ratner2016dataprogramming,ratner2017snorkel,zhang2022wssurvey} cannot supply, and a student
 trained on those labels inherits the marginal: the teacher-student comparison cannot distinguish
-the detector's ranking of the gold pairs from its labeller's. Whether that prior scales with
+the detector's ranking of the gold pairs from its labeller's. Whether such a fixed prior scales with
 capability is unknown, since no labeller above $14$ billion parameters has results reported here
 (Section~``\nameref{sec:disc-limits}''). What survives is that nobody checked the weak labeller's
 marginal before training on it \citep{pangakis2023validation}, and that the size of its
@@ -226,8 +226,7 @@ contradictions rather than about rules.
 
 \subsection{Over-Calling Has a Direction, and the Direction Differs by Model}
 
-Asked the complementary
-question, Llama 3 8B holds a prior towards contradiction while Granite 3.3 8B and Qwen 3 8B
+Asked instead whether the two sentences are consistent, Llama 3 8B holds a prior towards contradiction while Granite 3.3 8B and Qwen 3 8B
 decline both framings more often (Chapter~\ref{ch:results}, Figure~\ref{fig:answer-polarity}).
 A single over-calling ratio therefore describes a model under a prompt, not a property of language
 model annotation. That is why this thesis reports the prompt beside every ratio it quotes.
@@ -558,9 +557,9 @@ these conclusions. Neither is available from these data.
 \subsection{An Independent Set, a Validated Exemplar Instrument, and Larger Local Labellers}
 
 A wording-specific prompt signal can only be tested on pairs it was
-not found on, and the strongest one did not confirm under new wordings. The
+not found on, and the strongest one did not confirm under new wordings, so an independent set is needed to test any such signal. The
 highest of the four exemplar readings comes from an extractor never validated
-against human annotation. Whether over-calling attenuates
+against human annotation, so a validated exemplar instrument is needed before that reading can be relied on. Whether over-calling attenuates
 with scale was attempted twice on a local model ladder, invalid under its own registration's
 parse-failure ceiling both
 times (Chapter~\ref{ch:method}), and is answerable only by a larger labeller served

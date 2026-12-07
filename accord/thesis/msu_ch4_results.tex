@@ -586,7 +586,7 @@ true positive rate was varied and each model's marginal recorded at every settin
 greedy decoding at temperature zero but generic sentence-pair prompts in place of the recovered
 clinical prompt. A post hoc decomposition of every cell's over-calling ratio into a true- and a
 false-positive-rate term, so that a labeller with a genuinely high hit rate at a low base rate is
-not confused with one that flags almost everything, shows the same thing cell by cell. The sweep has $24$ public-text cells (three
+not confused with one that flags almost everything, is reported cell by cell. The sweep has $24$ public-text cells (three
 models, two generic prompts, and four prevalence levels): $7$ over-call, $15$ under-call,
 and $2$ sit at a ratio of exactly $1$. None of the $24$ cells used the recovered
 clinical prompt.
@@ -764,7 +764,7 @@ coherence, and this figure claims only the marginal. Post hoc descriptive.}
 Whether a labeller's false positives concentrate on the pairs the
 pharmacist declined to call was tested across the $287$ non-confirmed pairs by
 a one-sided Fisher exact test on flag rate, ambiguous against clear-negative. The
-four local labellers were put to the same test under the clinical-framing
+four local labellers were each tested in this way under the clinical-framing
 template, zero-shot and few-shot: Llama 3 8B $p = 0.6220$ and
 $0.8577$, Granite 3.3 8B $0.1788$ and $0.3110$, Qwen 3 8B
 $0.3925$ and $0.0843$, Qwen 3 14B $0.0906$ and $0.1052$, none of the
@@ -826,7 +826,7 @@ read the detector's ranking null as a verdict on the task.
 \subsection{The Whole Graded Family, in Both Directions}
 
 Reporting only the null
-members of a family the reader cannot see is the defect this section exists to prevent, so the
+members of a family the reader cannot see would hide the rest of it, so the
 $17$ graded labeller configurations are closed here together. Sixteen of the $17$ rank above
 chance at the uncorrected $0.05$ level and $12$ of the $17$ have a bootstrap lower bound above
 $0.5$ on $G_{253}$, so the graded scores are not uniformly at chance and the thesis does not
@@ -1253,7 +1253,7 @@ $G_{299}$ & Control seed 2024 & 0.5282 & 0.4602 & $0.0679$  & 0.0967 & $0.7028$ 
 $G_{134}$ & Control ensemble  & 0.5469 & 0.5078 & $0.0391$  & 0.0496 & $0.7881$  & 0.4306 \\
 \bottomrule
 \end{tabular}
-\apanote{Comparisons are of the control model against ACCORD's subject-overlap run, on the same pairs, using DeLong's test for two correlated ROC curves \citep{delong1988comparing}. AUROC A minus AUROC B, rounded to four decimal places, does not equal the printed Diff for two of the five rows (seed 42 and seed 2024) because Diff, SE, and $z$ are computed from the unrounded scores; $z$ is Diff divided by SE in every row. The AUROC B column is ACCORD's subject-overlap run throughout; these are five comparisons of the control model against that one run, not comparisons among control configurations.}
+\apanote{Comparisons are of the control model against ACCORD's subject-overlap run, on the same pairs, using DeLong's test for two correlated receiver operating characteristic curves \citep{delong1988comparing}. AUROC A minus AUROC B, rounded to four decimal places, does not equal the printed Diff for two of the five rows (seed 42 and seed 2024) because Diff, SE, and $z$ are computed from the unrounded scores; $z$ is Diff divided by SE in every row. The AUROC B column is ACCORD's subject-overlap run throughout; these are five comparisons of the control model against that one run, not comparisons among control configurations.}
 \label{tab:delong}
 \end{table}
 

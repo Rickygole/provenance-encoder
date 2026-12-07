@@ -44,7 +44,7 @@ database from one academic medical centre. MIMIC-III is credentialed data; acces
 standard PhysioNet route under a data use agreement, and that agreement determined how the analysis
 was arranged. Four tables are used: \texttt{ADMISSIONS} for admission and discharge timestamps,
 \texttt{PATIENTS} for the subject identifier used in grouping, \texttt{DIAGNOSES\_ICD} for the
-ICD-9 codes defining the cohort, and \texttt{NOTEEVENTS} for the notes with their category label
+diagnosis codes of the International Classification of Diseases, Ninth Revision, that define the cohort, and \texttt{NOTEEVENTS} for the notes with their category label
 and chart date.
 
 No clinical note text appears in this thesis, in any table, figure, appendix, or released file,
@@ -62,7 +62,7 @@ tokens is therefore reading an administrative header for some unknown fraction o
 
 The primary cohort is heart failure, chosen because polypharmacy is the norm in this population and
 the drugs involved, among them loop diuretics and anticoagulants, have narrow therapeutic windows and
-documented harm when continued inappropriately. Admissions enter if any ICD-9 code matches the prefix
+documented harm when continued inappropriately. Admissions enter if any of those diagnosis codes matches the prefix
 \texttt{428}. A prefix match on a billing code is weaker than the physiologic criteria a clinical
 study would use: it over-includes comorbid admissions and under-includes admissions where the
 condition was present but uncoded.
@@ -814,7 +814,7 @@ effects above the resolvable floor and cannot speak to effects below it.
 
 \subsection{Base-Rate Comparison for the Low-Prevalence Metrics}
 
-Balanced accuracy, PABAK, $\kappa$, and MCC depend on prevalence as well as on
+Balanced accuracy, the prevalence-adjusted bias-adjusted kappa, $\kappa$, and MCC depend on prevalence as well as on
 discrimination, so a value of any of them is uninterpretable without the value the same statistic
 takes for a trivial predictor on the same margins. No prevalence-dependent metric is reported alone
 here. Each hard-label MCC and $\kappa$ appears beside the ceiling the same statistic can reach on
@@ -825,9 +825,9 @@ on the difference excludes zero.
 The prevalence dependence of chance-corrected
 agreement is set out in the agreement literature \citep{feinstein1990paradoxes,cicchetti1990resolving}, the
 prevalence-adjusted correction with it \citep{byrt1993pabak}, and the dependence of $\kappa$ on marginals
-alongside \citep{delgado2019kappa}. The case for MCC over $F_1$ under imbalance is made there
-\citep{chicco2020mcc}, and the balanced-accuracy case beside it \citep{brodersen2010balanced}.
-Precision-recall summaries are preferred to ROC summaries where the positive class is very rare
+alongside \citep{delgado2019kappa}. The case for MCC over $F_1$ under imbalance has been argued
+\citep{chicco2020mcc}, as has the case for balanced accuracy \citep{brodersen2010balanced}.
+Precision-recall summaries are preferred to receiver operating characteristic summaries where the positive class is very rare
 \citep{saito2015prcurve}, and both are reported here.
 
 \section{Statistical Procedures}
@@ -844,7 +844,7 @@ count is stored, none is quoted, and that interval is read as computed over the 
 less an unrecorded number of degenerate draws. A separate bootstrap of $G_{134}$, not printed in this
 thesis, does record its discards, $20$ of $10{,}000$, a rate of $0.002$, the only direct measurement
 of that rate in this work.
-Two systems scored on the same rows produce correlated ROC curves, so an unpaired comparison
+Two systems scored on the same rows produce correlated receiver operating characteristic curves, so an unpaired comparison
 overstates the variance of their difference. Comparisons between the control model and the
 detector, and between individual seeds and the detector, use the DeLong test for correlated areas
 \citep{delong1988comparing}, which estimates the covariance of the two areas from the same subjects
