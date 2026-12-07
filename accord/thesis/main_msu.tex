@@ -73,7 +73,7 @@
 \renewcommand{\cftdotsep}{1}
 % Leader dots always print: the leader takes at least 2em, so a title that
 % would leave no room for dots wraps to a second line instead.
-\makeatletter\renewcommand{\cftdotfill}[1]{\leaders\hbox{$\m@th\mkern #1 mu\hbox{\cftdot}\mkern #1 mu$}\hskip 2em plus 1fill}\makeatother
+\makeatletter\renewcommand{\cftdotfill}[1]{\hskip 0.5em\leaders\hbox{$\m@th\mkern #1 mu\hbox{\cftdot}\mkern #1 mu$}\hskip 2em plus 1fill}\makeatother
 \setlength{\cftsecindent}{0.5in}
 \setlength{\cftsubsecindent}{1in}
 \setlength{\cftsecnumwidth}{0pt}
@@ -340,7 +340,7 @@
 % double-spaced, flush left.
 \newcommand{\apanote}[1]{%
   \par\vspace{0.25\baselineskip}%
-  \begingroup\normalsize\doublespacing\RaggedRight\noindent \textit{Note.} #1\par\endgroup}
+  \begingroup\normalsize\doublespacing\RaggedRight\noindent \textit{Note.} #1\strut\par\endgroup}
 
 % ETD second-round edits: lists add no space of their own, so the text and
 % the heading after a list stay on the double-spaced grid.
@@ -349,9 +349,19 @@
 \setlist[enumerate]{leftmargin=1.4em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt,label=\arabic*.}
 % A pinned float keeps one line space above and below it, no more.
 \setlength{\intextsep}{12pt plus 2pt}
+% [H] floats: one body line above the caption and below the note, no more.
+\makeatletter
+\renewcommand\float@endH{\@endfloatbox\par\kern\dimexpr\intextsep-\prevdepth+2.6pt\relax
+  \if@flstyle\setbox\@currbox\float@makebox\columnwidth\fi
+  \box\@currbox\kern-\dp\strutbox\relax}
+\makeatother
+\setlength{\LTpost}{0pt}
+% Binary operators never shrink below their natural space at a tight line.
+\medmuskip=4mu plus 2mu\relax
+\thickmuskip=5mu plus 5mu\relax
 
 % Front-matter page environment that does not reset the page counter.
-\newenvironment{frontmatterpage}{\clearpage\begingroup}{\endgroup\clearpage}
+\newenvironment{frontmatterpage}{\clearpage\begingroup}{\par\endgroup\clearpage}
 
 \hypersetup{
   pdfauthor={Ricky Gole},

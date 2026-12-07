@@ -62,7 +62,7 @@ tokens is therefore reading an administrative header for some unknown fraction o
 
 The primary cohort is heart failure, chosen because polypharmacy is the norm in this population and
 the drugs involved, among them loop diuretics and anticoagulants, have narrow therapeutic windows and
-documented harm when continued inappropriately. Admissions enter if any of those diagnosis codes matches the prefix
+documented harm when continued inappropriately. Admissions enter if any of the admission's diagnosis codes matches the prefix
 \texttt{428}. A prefix match on a billing code is weaker than the physiologic criteria a clinical
 study would use: it over-includes comorbid admissions and under-includes admissions where the
 condition was present but uncoded.
@@ -216,7 +216,7 @@ The guard asks only that the two sets be unequal, not that they be disjoint, so 
 share an agent, and a pair whose sides read as a class-level instruction against that shared agent
 satisfies the rule.
 The dictionary is small relative to the pharmacologic space, is not derived from a standard
-terminology such as ATC or RxNorm, and has no mechanism for cross-class interactions.
+terminology such as the Anatomical Therapeutic Chemical classification or RxNorm, and has no mechanism for cross-class interactions.
 
 Rule 3 fires when the same drug carries a parseable numeric dose in both notes, the doses reduce to
 the same canonical unit, and they differ by more than a fixed fraction of the larger value:
@@ -231,12 +231,12 @@ events. The rebuild's Rule 3 exemplar is the pair achieving the largest proporti
 
 Rule 4 fires when a drug receives a cessation action in the nursing note and is absent from every
 extracted mention in the discharge summary, classified or not:
-\begin{multline}
-T_4(a,d) =
-\bigl[\exists\, m \in M(N_a):\ \mathrm{drug}(m) = d \wedge \mathrm{act}(m) = \textsc{cess}\bigr] \\
-\;\wedge\;
-d \notin \{\mathrm{drug}(m) : m \in M(D_a)\}.
-\end{multline}
+\begin{equation}
+\begin{split}
+T_4(a,d) = {}&\bigl[\exists\, m \in M(N_a):\ \mathrm{drug}(m) = d \wedge \mathrm{act}(m) = \textsc{cess}\bigr] \\
+&\wedge\; d \notin \{\mathrm{drug}(m) : m \in M(D_a)\}.
+\end{split}
+\end{equation}
 This is the clinically most interesting rule and the weakest in evidence, since absence is not a
 decision: a drug held at the bedside and never mentioned again may have been deliberately
 discontinued and correctly omitted, or dropped by oversight, and the rule cannot tell them apart. It
@@ -283,12 +283,13 @@ terms \citep{sculley2015debt}.
 
 The rebuild selects, on each side independently, among the mentions whose action equals
 the action required by that candidate's conflict branch:
-\begin{multline}
-E_r^{\text{new}}(a,d) = \Bigl(\arg\min_{m \in C_N} \delta(m),\;
-\arg\min_{m \in C_D} \delta(m)\Bigr),
-\\
-C_X = \{m : \mathrm{drug}(m) = d,\ \mathrm{act}(m) = \rho_X\},
-\end{multline}
+\begin{equation}
+\begin{split}
+E_r^{\text{new}}(a,d) &= \Bigl(\arg\min_{m \in C_N} \delta(m),\;
+\arg\min_{m \in C_D} \delta(m)\Bigr),\\
+C_X &= \{m : \mathrm{drug}(m) = d,\ \mathrm{act}(m) = \rho_X\},
+\end{split}
+\end{equation}
 where $(\rho_N, \rho_D)$ is the action pair required by the branch that fired and $\delta(m)$ is
 the character distance from $m$ to the nearest dose-bearing mention in the same note. The tie-break is an unvalidated heuristic, on the rationale that a mention next to a dose is more
 likely an instruction than a passing reference, with the earliest qualifying sentence as fallback.
@@ -419,7 +420,7 @@ mean of its three seeds, the decontaminated ensemble.
 
 Before supervised training the model was to be pretrained with a cross-note coherence objective,
 discriminating genuine note pairs from mismatched ones. One configuration has a surviving run
-record, with a frozen backbone. A wider configuration was meant to test whether the constraint was trainable capacity or
+record, with a frozen backbone. A wider configuration was meant to test whether the frozen configuration was limited by trainable capacity or by
 architecture. The pretraining script could not have trained the wider
 configuration: it freezes the backbone unconditionally and has no path that unfreezes an encoder
 layer. The parameter total attributed to that configuration is reproducible only by counting a
@@ -444,7 +445,7 @@ maximum sequence length of 160 tokens, all fixed and none swept.
 
 Two floor baselines are trained on the identical pool and split so the comparison is like for like:
 a majority-class predictor assigning every gold row a constant score equal to the training-pool
-positive rate, and a TF-IDF representation with at most $5{,}000$ features feeding logistic
+positive rate, and a term frequency inverse document frequency (TF-IDF) representation with at most $5{,}000$ features feeding logistic
 regression. The constant score yields an AUROC of exactly $0.5$ by construction, making it the
 correct reference point for reading any AUROC near chance. The bag-of-words permutation test
 (pre-registered) tests the TF-IDF baseline's ranking against a label-permutation null, extends it to
@@ -693,7 +694,7 @@ ceiling in the bounded null's definition, and the Spearman tests.
 
 \subsection{Reported Measures That Appear in No Pre-Registration}
 
-The list above names
+The lists in the preceding subsection name
 checks. Eight \emph{measures} appear in no pre-registration and are not on that list either:
 Cohen's $\kappa$, expected calibration error, balanced accuracy, prevalence-adjusted bias-adjusted kappa, the odds ratio of the rule-group Fisher test, the danger rating used as a
 Spearman target, the best Matthews correlation returned by the threshold sweep, and the
@@ -708,7 +709,8 @@ this thesis only of a rule in Table~\ref{tab:m-prereg} below.
 
 \begingroup
 \small
-\singlespacing
+\setstretch{1}
+\par\kern1.8pt
 \begin{longtable}{@{}>{\tblragged}p{0.75in}>{\tblragged}p{1.6in}>{\tblragged}p{3.3in}@{}}
 \caption{Identifier, Plain Name, and Rule for Each Check}
 \label{tab:m-prereg}\\
@@ -861,7 +863,7 @@ estimate with $n_+$ positives and $n_-$ negatives is approximated by
 \begin{equation}
 \mathrm{SE}_0 = \sqrt{\frac{n_+ + n_- + 1}{12\, n_+ n_-}} ,
 \end{equation}
-with $\alpha = 0.05$ and power $0.80$ throughout. The table's minimum detectable AUROC column solves the
+with $\alpha = 0.05$ and power $0.80$ throughout. The minimum detectable AUROC column of Table~\ref{tab:m-mde} solves the
 standard power condition \citep{hanley1982meaning}, which splits the two terms of the requirement: the critical
 value of the test is set under the null, so the significance term takes the standard error at the null and
 only the power term takes the standard error $\mathrm{SE}(a)$ at the alternative, giving
@@ -876,7 +878,7 @@ every $a > 0.5$, dividing the whole effect by $\mathrm{SE}(a)$ alone instead ask
 quantity and returns a floor that is too low: on $G_{253}$ that route gives $0.7355$ where the condition
 above gives $0.7382$. A third route takes the standard error at the null in both terms and gives $0.7397$.
 Table~\ref{tab:m-mde} prints all three, so no chapter needs to walk through them again, and
-Figure~\ref{fig:power} draws the standard condition as a curve.
+Chapter~\ref{ch:results} draws the standard condition as a curve.
 
 The registered decision rule, used by several pre-registered checks and named that way throughout
 this thesis, is an AUROC at or above 0.7355 with a one-sided Mann-Whitney $p$ below 0.05 on
@@ -909,12 +911,12 @@ $G_{134}$ & 6 & 128 & 0.1210 & 0.8258 & 0.8058 & \\
 $G_{108}$ & 6 & 102 & 0.1218 & 0.8274 & 0.8064 & \\
 \bottomrule
 \end{tabular}
-\apanote{$n_+$ and $n_-$ are the positive and negative counts of the stratum; $\mathrm{SE}_0$ is the analytic standard error of an AUROC estimate under the null of no discrimination, defined above; the three right-hand columns are the minimum detectable AUROC under each route through that sampling variance. \emph{Standard} solves the two-term condition stated above and is the analytic minimum detectable AUROC this thesis reports, the condition that also draws the curve and the marker in Figure~\ref{fig:power} in Chapter~\ref{ch:results}. \emph{$\mathrm{SE}(a)$ only} divides the whole effect by the standard error at the alternative; on $G_{253}$ it is the defective route the registered AUROC threshold was set from, so that column's $0.7355$ is a record of a decision and not a sensitivity. \emph{Null only} takes the standard error at the null in both terms and is computed for $G_{253}$ alone. All four columns come from the same sampling variance: $\mathrm{SE}_0$ is that variance evaluated at the null. Values are rounded to four decimal places. These figures bound what the evaluation could have seen and are not results about any model. They also state the limit of the thesis's negative claim: nothing here can establish that the task is unsolvable, only that this pipeline does not solve it at a sensitivity this coarse.}
+\apanote{$n_+$ and $n_-$ are the positive and negative counts of the stratum; $\mathrm{SE}_0$ is the analytic standard error of an AUROC estimate under the null of no discrimination, defined above; the three right-hand columns are the minimum detectable AUROC under each route through that sampling variance. \emph{Standard} solves the two-term condition stated above and is the analytic minimum detectable AUROC this thesis reports, the condition that also draws the power curve and its marker in Chapter~\ref{ch:results}. \emph{$\mathrm{SE}(a)$ only} divides the whole effect by the standard error at the alternative; on $G_{253}$ it is the defective route the registered AUROC threshold was set from, so that column's $0.7355$ is a record of a decision and not a sensitivity. \emph{Null only} takes the standard error at the null in both terms and is computed for $G_{253}$ alone. All four columns come from the same sampling variance: $\mathrm{SE}_0$ is that variance evaluated at the null. Values are rounded to four decimal places. These figures bound what the evaluation could have seen and are not results about any model. They also state the limit of the thesis's negative claim: nothing here can establish that the task is unsolvable, only that this pipeline does not solve it at a sensitivity this coarse.}
 \end{table}
 
 The table is an analytic approximation. The power simulation (pre-registered) checks it on a real score distribution in place of the binormal assumption the analytic procedure makes: replicate
 evaluation sets shaped like $G_{253}$ are drawn from the off-the-shelf inference model's scores on
-held-out SNLI validation and test items, at a grid of true AUROC values constructed two independent ways, which give different floors (Section~``\nameref{sec:res-rq4}'' reports both), and the power of several rejection rules, including the registered decision rule, is measured.
+held-out Stanford Natural Language Inference (SNLI) validation and test items, at a grid of true AUROC values constructed two independent ways, which give different floors (Section~``\nameref{sec:res-rq4}'' reports both), and the power of several rejection rules, including the registered decision rule, is measured.
 The resolvable AUROC is therefore stated per rule. The simulation reruns the planted positive control, which was invalid
 under its rule because a calibration step accepted an unchecked boundary value, with that
 calibration step corrected and nothing else changed. Four thresholds recur across this thesis and
@@ -968,10 +970,10 @@ ran inside the run and the row was produced by that run rather than carried over
 reference row in any comparison table must be produced by the same script and protocol as the rows it
 is compared against, or the comparison is reported as directional with no significance claim
 attached. Every printed quantity in Chapter~\ref{ch:results} maps to the committed file that
-produced it. Verdicts of the planted-defect benchmark's later stages are quoted in words from the outcome record of its pre-registration, because their result files are not in the released repository. The tables that carry that mapping are released with the code and are not bound in this
+produced it. The tables that carry that mapping are released with the code and are not bound in this
 thesis; Appendix~\ref{app:provenance}, Section~``\nameref{app:provenance},'' describes them and gives
 the counts. Of the distinct registered quantities the trace names, most match more than one
-registered value at the printed precision and are marked indicative, not definitive.
+registered value at the printed precision and are marked indicative, not definitive. Verdicts of the planted-defect benchmark's later stages are quoted in words from the outcome record of its pre-registration, because their result files are not in the released repository.
 
 \subsection{Pairs That Share an Admission or a Subject}
 

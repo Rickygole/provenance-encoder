@@ -88,7 +88,7 @@ is not recoverable, the candidate schema not recording it, but whether the displ
 could have fired is decidable from the stored action labels. Section~``\nameref{sec:r-exemplar}'' reports four readings, at $0$, $0.4364$, $0.4745$, and
 $0.9315$; counting the rebuilt pool's design rate the set supports three readings near
 $0.4$ across two substrates.
-Two further defects are argued in Chapter~\ref{ch:method}. The harm head received no term in the training objective (RQ3 below). The train and validation split was made by subject, but the gold pairs were removed from the
+Two further defects are argued in Chapter~\ref{ch:method}. The harm head received no term in the training objective (the third research question below). The train and validation split was made by subject, but the gold pairs were removed from the
 training pool by row, so the subject-overlap run's training rows still share subjects with the gold set, and
 Chapter~\ref{ch:results} marks the tables that rest on that run.
 
@@ -132,44 +132,49 @@ checks Chapter~\ref{ch:method} specifies. The evidence sits in Chapter~\ref{ch:r
 only the pre-registered checks were fixed before their runs
 (Section~``\nameref{sec:m-prereg}'').
 
-\begin{description}
+\subsection{Research Question 1: Candidate Mining}
 
-\item[RQ1. Candidate mining.] Can rule-based mining over paired clinical notes yield a candidate
+Can rule-based mining over paired clinical notes yield a candidate
 pool with usable precision?
-\emph{Not established. Four rules enrich the pool to $12$ confirmed contradictions in $299$
+The answer is that usable precision is not established. Four rules enrich the pool to $12$ confirmed contradictions in $299$
 annotated pairs, a base rate of $0.0401$, but for Rules 1 and 2 the surviving selector excerpt
 picks the exemplar by position, an instance of trigger-exemplar dissociation whose firing rate
 four readings span from $0$ to $0.9315$, with three near $0.4$ once the rebuilt pool's design
 rate is counted, and no check here fixes the
 direction of the resulting bias (Section~``\nameref{sec:r-exemplar}'').
-Section~``\nameref{sec:intro-notclaim}'' states what that leaves of the $0.0401$ figure.}
+Section~``\nameref{sec:intro-notclaim}'' states what that leaves of the $0.0401$ figure.
 
-\item[RQ2. Weak supervision.] Can a language model weak labeller substitute for expert
+\subsection{Research Question 2: Weak Supervision}
+
+Can a language model weak labeller substitute for expert
 annotation at this base rate?
-\emph{Not as the deployed thresholded labeller, which flagged $261$ of the $299$ annotated
+The deployed thresholded labeller cannot, since it flagged $261$ of the $299$ annotated
 pairs against $12$ confirmed, a marginal at which no outcome could have rejected the null
 (smallest attainable one-sided $p = 0.1894$), so its recall is no evidence of discrimination.
 Its graded score does escape that ceiling in point estimate, $16$ of the $17$ configurations
 reported here ranking above chance, but none of them separates from a score carrying nothing except
 which of the four rules generated the pair, so what the score ranks is not established to be
-contradiction (Section~``\nameref{sec:res-rq2}'').}
+contradiction (Section~``\nameref{sec:res-rq2}'').
 
-\item[RQ3. Architecture.] Do the proposed architectural components contribute what they are
+\subsection{Research Question 3: Architecture}
+
+Do the proposed architectural components contribute what they are
 credited with?
-\emph{Unsupported by code audit, component by component and with no randomisation control on any
-of the three: the authority parameters finish within $0.01$ of their initialisation at $0.5$ and
+The credit is unsupported by code audit, component by component and with no randomisation control on any
+of the three. The authority parameters finish within $0.01$ of their initialisation at $0.5$ and
 $1.0$, the rule-type head has its target in its input, and the harm head has no term in the
-objective (Section~``\nameref{sec:res-rq3}'').}
+objective (Section~``\nameref{sec:res-rq3}'').
 
-\item[RQ4. Evaluation.] Is the trained detector's ranking null real, given what this project's
+\subsection{Research Question 4: Evaluation}
+
+Is the trained detector's ranking null real, given what this project's
 own instrument can show?
-\emph{A bounded null. No AUROC effect above the resolvable floor is found on the $253$
+The answer is a bounded null. No AUROC effect above the resolvable floor is found on the $253$
 non-ambiguous pairs, where a power simulation puts 80 percent power at an AUROC of $0.7466$ for
 a two-sided Mann-Whitney test, and the reading is fragile: 1 or 2 targeted relabels lift an
 interval past that floor, and 3 of the 12 positives are not settled by their own written
-justification (Section~``\nameref{sec:res-rq4}'').}
+justification (Section~``\nameref{sec:res-rq4}'').
 
-\end{description}
 
 \section{Contributions}
 \label{sec:intro-contributions}
@@ -183,8 +188,8 @@ the two inconclusive checks that bear on it.
 
 \begin{enumerate}
 \item A stage-by-stage audit. The four stage verdicts of RQ1 to RQ4 and
-Figure~\ref{fig:pipeline-status}: one not established, two unsupported, one of them by code audit, and a
-bounded null conditional on the labels, 1 or 2 targeted relabels undoing it.
+Figure~\ref{fig:pipeline-status} are one not established, two unsupported, one of them by code audit, and a
+bounded null conditional on the labels, which 1 or 2 targeted relabels undo.
 
 \item A marginal feasibility gate that fails as a screen. The maximum agreement
 under fixed marginals and the minimum attainable significance of a discrete test are classical

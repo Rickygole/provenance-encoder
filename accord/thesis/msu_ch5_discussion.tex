@@ -80,7 +80,7 @@ Correcting a marginal this biased needs gold labels on the same distribution
 \citep{forman2008quantifying,egami2023surrogates}, which a workflow built to avoid annotation
 \citep{ratner2016dataprogramming,ratner2017snorkel,zhang2022wssurvey} cannot supply, and a student
 trained on those labels inherits the marginal: the teacher-student comparison cannot distinguish
-the detector's ranking of the gold pairs from its labeller's. Whether such a fixed prior scales with
+the detector's ranking of the gold pairs from its labeller's. Whether the labeller's fixed prior scales with
 capability is unknown, since no labeller above $14$ billion parameters has results reported here
 (Section~``\nameref{sec:disc-limits}''). What survives is that nobody checked the weak labeller's
 marginal before training on it \citep{pangakis2023validation}, and that the size of its
@@ -95,7 +95,7 @@ reported value is an artifact of the initialiser. The rule-type head
 is confounded, its auxiliary target readable from the input features one linear
 layer away, the textbook symptom of leakage \citep{kaufman2012leakage}, which
 vacates the metric without refuting the component. The harm head is untrained, so
-its output range is not a severity score, which is why RQ3
+its output range is not a severity score. Because the verdicts differ, RQ3
 (Section~``\nameref{sec:m-control-rq3}'') is answered component by component.
 
 \subsection{Evaluation: A Bounded Null}
@@ -134,7 +134,7 @@ the conditions this project tested.
 The
 clinical-pharmacist framing prompt and the plain yes/no prompt differ in several
 features at once, listed beside Table~\ref{tab:promptamb} in
-Chapter~\ref{ch:results}, and their contrast identifies no single one. It lowers
+Chapter~\ref{ch:results}, and their contrast identifies no single one. Swapping to the plain prompt lowers
 Granite 3.3 8B's (\texttt{granite3.3:8b}) and Qwen 3 8B's (\texttt{qwen3:8b})
 positive rates sharply and leaves Llama 3 8B (\texttt{llama3:8b}) within the
 spread between two runs of its own prompt text
@@ -150,7 +150,7 @@ Qwen 3 14B (\texttt{qwen3:14b}), the largest model this project's hardware serve
 and not frontier scale, sits inside the spread three 8B models already show, and
 nothing is concluded about scale. On an SNLI sweep under generic prompts the same
 models do not reproduce the clinical magnitude or direction, but that sweep
-changes prompt, negative type, and domain together. The determinism check found stable per-item output for Llama 3 8B alone
+changes prompt, negative type, and domain together. The repeated-call reproducibility check found stable per-item output for Llama 3 8B alone
 (Chapter~\ref{ch:results}), so a single-run public cell for any other model is one draw from
 a spread. Across all of these runs, every
 8B labeller under the clinical-pharmacist framing flags several times the
@@ -165,7 +165,7 @@ experiment was too small to see anything, and it holds for most such results. Th
 here is a bound on what the evaluation could have seen: the detector's
 bootstrap interval on $G_{253}$ excludes an AUROC above $0.7034$ but not a
 modestly useful model below it.
-That bound comes from a power simulation, no empirical validation of the clinical
+That bound comes from a power simulation, not an empirical validation of the clinical
 instrument, and it depends on the decision rule (Section~``\nameref{sec:res-rq4}''): the
 two-sided Mann-Whitney test needs AUROC $0.7466$ for $80$ percent power and the registered
 rule $0.8084$, and at the registered threshold $0.7355$, not the analytic minimum detectable
@@ -226,7 +226,7 @@ contradictions rather than about rules.
 
 \subsection{Over-Calling Has a Direction, and the Direction Differs by Model}
 
-Asked instead whether the two sentences are consistent, Llama 3 8B holds a prior towards contradiction while Granite 3.3 8B and Qwen 3 8B
+Asked whether the two sentences are consistent as well as whether they contradict, Llama 3 8B holds a prior towards contradiction while Granite 3.3 8B and Qwen 3 8B
 decline both framings more often (Chapter~\ref{ch:results}, Figure~\ref{fig:answer-polarity}).
 A single over-calling ratio therefore describes a model under a prompt, not a property of language
 model annotation. That is why this thesis reports the prompt beside every ratio it quotes.
@@ -272,7 +272,7 @@ second, blinded rater exists to compare against.
 Chapter~\ref{ch:method}, Section~``\nameref{sec:m-gold}'' records that no calculation
 returns a required $n$, that the sampled pairs carry no recorded rationale, and that the
 minimum detectable effect and the power simulation are post hoc sensitivity on an already-fixed $n$. The floors under ``\nameref{sec:conc-future}''
-are the closest this thesis comes to one. They were computed after the fact.
+are the closest this thesis comes to a sample size justification. They were computed after the fact.
 
 \subsection{Mining Recall Is Unknown}
 
@@ -310,7 +310,7 @@ therefore cannot be confirmed, labelled, or detected under this design.
 
 \subsection{Eight Reported Measures Appear in No Pre-Registration}
 
-Chapter~\ref{ch:method}, Section~``\nameref{sec:m-prereg}'' names all eight measures. None is
+Chapter~\ref{ch:method}, Section~``\nameref{sec:m-prereg}'' names the eight reported measures that appear in no pre-registration. None is
 registered or on the post hoc list of checks. Several are
 load-bearing columns read as evidence, so the freedom to choose a measure after
 seeing what it returns is not confined to the incidental parts of the tables.
@@ -423,13 +423,13 @@ targeted rather than ordinary error. The checks also cannot reach the $46$ ambig
 pairs, which outnumber the $12$ positives nearly 4 to 1 and on which the
 decontaminated ensemble has no score. In a post hoc relabelling check $5$
 relabelled flags move the least over-calling row below the public-text ceiling.
-Section~``\nameref{sec:res-rq4}'' gives every count above and the limits of each
+Sections ``\nameref{sec:res-rq2}'' and ``\nameref{sec:res-rq4}'' give every count above and the limits of each
 check.
 
 \subsection{Invalid Designs}
 
 The public factorial experiment left too few
-models with a valid cell after the determinism check. It is therefore reported as invalid under its rule, as was the prior-correction experiment. Neither
+models with a valid cell after the repeated-call reproducibility check. It is therefore reported as invalid under its rule, as was the prior-correction experiment. Neither
 absence is read as a null.
 
 \subsection{Pairs That Share an Admission or a Subject}
@@ -469,7 +469,7 @@ correlation is used as the better-behaved default
 
 % Set as a longtable, not a float: at double spacing the Note below this
 % table could not fit one page and pushed body text under the folio.
-\begingroup\footnotesize
+\begingroup\footnotesize\setlength{\LTpost}{-17.4pt}
 \begin{longtable}{@{}>{\tblragged}p{0.26\linewidth}>{\tblragged}p{0.18\linewidth}>{\tblragged}p{0.44\linewidth}@{}}
 \caption{Internal Threats and What This Thesis Does With Each}
 \label{tab:disc-internal}\\
@@ -559,7 +559,7 @@ these conclusions. Neither is available from these data.
 A wording-specific prompt signal can only be tested on pairs it was
 not found on, and the strongest one did not confirm under new wordings, so an independent set is needed to test any such signal. The
 highest of the four exemplar readings comes from an extractor never validated
-against human annotation, so a validated exemplar instrument is needed before that reading can be relied on. Whether over-calling attenuates
+against human annotation, so a validated exemplar instrument is needed before that reading can be relied on. A test of whether over-calling attenuates
 with scale was attempted twice on a local model ladder, invalid under its own registration's
 parse-failure ceiling both
 times (Chapter~\ref{ch:method}), and is answerable only by a larger labeller served

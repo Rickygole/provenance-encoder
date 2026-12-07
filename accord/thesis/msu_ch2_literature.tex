@@ -167,10 +167,10 @@ workflow in which a language model annotates a document set that feeds a downstr
 analysis, and shows that direct use of surrogate labels causes substantial bias and invalid confidence
 intervals even at 80 percent to 90 percent surrogate accuracy \citep{egami2023surrogates}. The remedy offered there, design-based supervised learning, is
 a doubly-robust estimator combining surrogate labels with a smaller set of gold-standard labels,
-giving valid inference without assuming the surrogate is good. Two consequences follow. The headline is that high annotator accuracy is
+giving valid inference without assuming the surrogate is good. Two consequences follow. The first is that high annotator accuracy is
 not sufficient for a valid downstream conclusion: reporting it is not a validation step. The
 second is that the correction itself requires gold labels on a subsample, which the workflow that
-used a language model to avoid annotation entirely cannot supply. That estimand is a population
+used a language model to avoid annotation entirely cannot supply. The estimand there is a population
 quantity in a social-science analysis. It is not the training signal of a detector, and no work was
 found mapping the result to the case where surrogate labels are the training
 targets themselves. What transfers is the shape of the warning.
@@ -231,9 +231,9 @@ is the measure most often reached for when a prevalence-blind summary is wanted,
 weighting is the least often written down. Under heavy negative skew the receiver operating characteristic curve is dominated by
 the majority class and can look acceptable while precision-recall behaviour sits at the no-skill
 line, which is why the precision-recall curve is argued to be the primary
-tool at high skew \citep{saito2015prcurve}; both are reported in this thesis. Two areas under the curve computed on the same
+tool at high skew \citep{saito2015prcurve}; both are reported in this thesis. A similar argument about metric choice has been made for model scale: apparent emergent abilities in large language models have been attributed to the researcher's choice of a nonlinear or discontinuous metric, not to a change in model behaviour \citep{schaeffer2023mirage}. Two areas under the curve computed on the same
 cases are correlated, so their difference cannot be tested as though the samples were independent;
-the standard nonparametric treatment \citep{delong1988comparing} is used here for each paired comparison of the control model or a reference baseline with the detector. A similar argument about metric choice has been made for model scale: apparent emergent abilities in large language models have been attributed to the researcher's choice of a nonlinear or discontinuous metric, not to a change in model behaviour \citep{schaeffer2023mirage}.
+the standard nonparametric treatment \citep{delong1988comparing} is used here for each paired comparison of the control model or a reference baseline with the detector.
 
 \subsection{Training Under Skew Is Not Measuring Under Skew}
 
@@ -254,8 +254,6 @@ parameter. Reporting guidance for clinical prediction models now covers machine 
 sample size justification, and prespecified performance measures, are mechanical enough to check
 before a results table exists.
 
-% Keeps this level-2 TOC entry with its subentries (no orphan at a page foot).
-\addtocontents{toc}{\protect\newpage}
 \section{Controls and Construct Validity in Machine Learning Evaluation}
 \label{sec:lit-controls}
 
@@ -265,7 +263,7 @@ with its owner, and the closing subsection says which this project ran.
 
 \subsection{Three Control Designs a Fuller Audit Would Add}
 
-One of the three was run here, the data
+One of these three control designs was run here, the data
 randomisation test below, and only after the main results were in hand
 (Chapter~\ref{ch:results}); the other two a later audit should carry.
 The negative control was formalised for observational epidemiology

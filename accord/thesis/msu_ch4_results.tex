@@ -9,8 +9,6 @@
 %  earlier draft.
 % ============================================================================
 
-% Keeps the chapter TOC entry with its first subentries (no orphan at a page foot).
-\addtocontents{toc}{\protect\newpage}
 \chapter{Results}
 \label{ch:results}
 
@@ -210,7 +208,7 @@ $0.4745$, so that is its registered outcome. Excluding the $9$ decidable rows am
 discharge cells truncated at the sheet's own $200$-character cap, the rate is $0.9416$ on $137$
 decidable rows, still above both other readings.
 
-The likelier explanation is a harder condition unique to this instrument rather than a larger
+The likelier explanation of that higher rate is a harder condition unique to this instrument rather than a larger
 defect: it sees only the single, often-truncated sentence the pharmacist saw, where the historical
 extraction behind the other two readings drew on a multi-sentence window and could see a conflict
 cue one clause away. Of the $136$ rows it calls wrong, $69$ carry no classified action on at least
@@ -406,7 +404,7 @@ predict a labeller that cannot be told from chance.
 \subsection{The Marginal Feasibility Gate (Post Hoc)}
 \label{sec:r-feasgate}
 
-This check was written after the results it bounds were in hand, and is a
+The marginal feasibility gate was written after the results it bounds were in hand, and is a
 precondition applied to them rather than a test committed before them. A
 labeller's marginals fix how much agreement it could have shown before
 that agreement is read as evidence. The best table those marginals permit, the
@@ -486,7 +484,7 @@ that could not have tested its labeller, available before a student is trained.
 
 % Set as a longtable, not a float: with its note double-spaced this table
 % was taller than the text block and LaTeX reported an oversized float.
-\begingroup\footnotesize
+\begingroup\footnotesize\setlength{\LTpost}{-17.4pt}
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\tblragged\hangindent=1em\hangafter=1}p{1.48in}lrrr@{\hspace{14pt}}rrl@{}}
 \caption{The Marginal Feasibility Gate Applied to Labeller Marginals}
@@ -581,7 +579,7 @@ mining rules treated as the whole system, is the floor the two rows have to clea
 $12/253$, at or fractionally under the precision the rules alone would reach for free. No
 significance test for a margin this size is computed anywhere in this thesis.
 
-The same three local models were run over a public-text contradiction sweep on SNLI in which the
+Three local models were run over a public-text contradiction sweep on SNLI in which the
 true positive rate was varied and each model's marginal recorded at every setting, with the same
 greedy decoding at temperature zero but generic sentence-pair prompts in place of the recovered
 clinical prompt. A post hoc decomposition of every cell's over-calling ratio into a true- and a
@@ -729,7 +727,7 @@ as reproducible.
 
 
 The over-calling is not simply a standing tendency to answer yes. Asked instead whether the two
-sentences are consistent, Llama 3 8B's two yes rates sum to $1.0535$, just above the line where a
+sentences are consistent, Llama 3 8B gives yes rates that, with its contradiction rate, sum to $1.0535$, just above the line where a
 labeller reading each pair would sit, while Granite 3.3 8B sums to $0.6622$ and Qwen 3 8B to
 $0.5619$, both below it (Figure~\ref{fig:answer-polarity}). A pair can be neither contradictory nor
 consistent, and the $46$ pairs the pharmacist coded ambiguous account for part of that shortfall.
@@ -777,7 +775,7 @@ draws and runs of one text under different settings disagree.
 
 \subsection{How Many Labels Would Have to Be Wrong (Post Hoc)}
 
-This check was computed after its inputs were
+The relabelling check in this subsection was computed after its inputs were
 in hand, under no pre-registered rule. A different way to size the excess is to ask how many of the pharmacist's
 labels would have to change before a labeller's over-calling ratio matched the
 ceiling already measured on public text. Discounting confirmed positives
@@ -1483,11 +1481,11 @@ balanced accuracy despite the name. Matthews correlation \citep{matthews1975mcc}
 in the confusion cells and has to be checked numerically. None of this is new
 \citep{feinstein1990paradoxes,cicchetti1990resolving,delgado2019kappa}.
 
-ACCORD's stored per-pair decision and the Llama 3 8B evaluation baseline differ from zero by less
+The Matthews correlations of ACCORD's stored per-pair decision and of the Llama 3 8B evaluation baseline differ from zero by less
 than $0.05$, and both 95 percent bootstrap intervals contain zero (Table~\ref{tab:mcc}),
 overlapping over almost their whole length; Figure~\ref{fig:forest} is that analysis in one view.
 No claim rests on the ordering between them, and neither is distinguishable from chance on the 12
-positives. One local labeller row is: Granite 3.3 8B zero-shot rejects the null at a nominal,
+positives. One local labeller row is distinguishable: Granite 3.3 8B zero-shot rejects the null at a nominal,
 uncorrected one-sided hypergeometric $p$ of $0.0242$ on $G_{253}$ and $0.0290$ on $G_{299}$
 (Table~\ref{tab:feasgate}). That row sits exactly on its ceiling, so a percentile-bootstrap MCC
 interval adds no valid test on top of the hypergeometric one: at that flag rate almost every
