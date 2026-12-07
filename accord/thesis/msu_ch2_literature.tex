@@ -118,7 +118,6 @@ ontology-driven weak supervision matches hand-labelled training data for entity 
 \citep{fries2021trove}, and cross-modal data programming speeds model development in medical imaging
 by writing rules over an auxiliary text modality \citep{dunnmon2020crossmodal}; the
 paradigm has its own survey \citep{zhang2022wssurvey}.
-
 The label model estimates each source's accuracy from the agreements and disagreements among several sources, taking their errors as conditionally independent given the true label except where a correlation is modelled, so disagreement is informative and aggregation recovers a better label than any single source. With one source aggregation is the identity function and the generative model has no signal
 to fit, which the method states as its premise; a single instruction-tuned model
 puts a project in exactly that position, and the literature supplies no check that
@@ -185,7 +184,6 @@ is biased for any imperfect classifier except at the one prevalence where its fa
 false negatives cancel \citep{forman2008quantifying}; its adjusted-count correction inverts the relation using estimates of the
 true and false positive rates, and is defined only when those two rates differ. A later review
 covers the resulting family of estimators \citep{gonzalez2017quantification}.
-
 The relevance to weak supervision is direct and, in clinical NLP, largely
 unremarked: when a weak labeller's positive rate differs from the base rate,
 correcting the discrepancy needs estimates of the labeller's true and false
@@ -260,10 +258,12 @@ before a results table exists.
 \label{sec:lit-controls}
 
 This section describes the methodological backbone of the thesis. Everything in
-it is borrowed, and the attribution is unambiguous: each design below is named
+it is borrowed, and the attribution is unambiguous. Each design below is named
 with its owner, and the closing paragraph says which this project ran.
 
-\paragraph{Three Control Designs a Fuller Audit Would Add.} One was run here, the data
+\subsection{Three Control Designs a Fuller Audit Would Add}
+
+One of the three was run here, the data
 randomisation test below, and only after the main results were in hand
 (Chapter~\ref{ch:results}); the other two a later audit should carry.
 The negative control was formalised for observational epidemiology
@@ -314,10 +314,11 @@ operationalisation is where harms and invalid conclusions originate. It gives fa
 accounts of construct reliability and validity, arguing that disagreements about fairness definitions
 frequently mask disagreements about the underlying construct. The question here is whether what is scored, a rule-mined candidate pair judged by one annotator against heuristic-selected evidence, measures clinical contradiction at all.
 
-\paragraph{What This Thesis Takes and What It Does Not Claim.}
+\subsection{What This Thesis Takes and What It Does Not Claim}
+
 Table~\ref{tab:lit-controls} lists the checks this thesis ran and their sources. Of the first three designs above, only the data randomisation test was run, and only after the main results; the architecture components were examined by code audit instead. No row is itself a contribution.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Checks Run in This Thesis and the Work Each Borrows From}
 \label{tab:lit-controls}
 \centering

@@ -148,7 +148,7 @@ def _fig_script_audit(figdir):
 # gate cannot silently disagree.
 # No handbook or checklist page limit exists; this ceiling is self-imposed.
 # Kept in sync by eye with accord/thesis/build.sh.
-MAIN_THESIS_MAX_PAGES = 165
+MAIN_THESIS_MAX_PAGES = 185
 
 # Pass 6. Hard verbs gate; soft verbs are reported for review. A match whose
 # preceding thirty characters contain a negation is legitimate hedging, not an

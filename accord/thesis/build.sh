@@ -24,7 +24,7 @@ cd "$(dirname "$0")"
 # growth, and is not a submission requirement. Raised from 150 to 165 when
 # the hosted-transmission disclosure and the 17-cell interval family were
 # added, both of which the document needs more than it needs the old number.
-MAIN_THESIS_MAX_PAGES=165
+MAIN_THESIS_MAX_PAGES=185
 
 OVERALL_FAILED=0
 

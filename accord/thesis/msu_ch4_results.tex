@@ -16,7 +16,10 @@ This chapter reports the measurements taken at each stage of the pipeline, one
 section per research question, in the order the stages run: the reading a
 competent evaluation would produce, the check that asks whether the measurement alone could have produced that
 reading, and what the check returned. Table~\ref{tab:denoms} fixes the five evaluation sets, which are not interchangeable. Every metric below carries its denominator,
-and a ratio of two counts is written as that ratio, for example $12/253$.
+and a ratio of two counts is written as that ratio, for example $12/253$. A spread reported as $\pm$ or as SD in this chapter is a standard deviation across
+three seeds, computed under the sample convention throughout
+(Section~``\nameref{sec:m-stats}''). It is neither a standard error nor a
+confidence interval.
 
 \begin{table}[H]
 \caption{The Five Evaluation Sets Used in This Chapter}
@@ -38,19 +41,14 @@ $G_{108}$ & 108 & 6  & 102 & Rules 3 and 4, ambiguous dropped \\
 \label{tab:denoms}
 \end{table}
 
-A spread reported as $\pm$ or as SD in this chapter is a standard deviation across
-three seeds, computed under the sample convention throughout
-(Section~``\nameref{sec:m-stats}''). It is neither a standard error nor a
-confidence interval.
-
 \section{Candidate Mining}
 \label{sec:res-rq1}
 
 Whether rule-based mining over paired notes yields a candidate pool with usable
 precision is not established. The measured precision is the rate at which the
 pharmacist confirmed the sentence pairs shown, and the exemplar selection defect
-below means some of those pairs were not the ones that triggered the candidate,
-so it describes the annotated sample and not the precision of the mining
+below means some of those pairs were not the ones that triggered the candidate.
+It therefore describes the annotated sample and not the precision of the mining
 rules.
 
 \subsection{The Pool and Its Base Rate}
@@ -181,7 +179,6 @@ discharge sentence from the first row of the matched-mention frame rather than f
 the row carrying the conflict that triggered the candidate
 (Section~``\nameref{sec:m-exemplar}''). For some share of action-conflict candidates the annotator therefore judged a sentence pair
 that did not exhibit the conflict the prompt asserted was present.
-
 Four readings of how often the defect fired exist on the $165$ pooled Rule 1 and Rule 2
 candidates. They disagree, and all four are reported. The first reconstructs the exemplar from a
 mentions-table snapshot, calibrated against what the pharmacist saw at $0.8934$ nursing-side and
@@ -259,7 +256,9 @@ side, as it must by construction. This is the rate of the original selector desi
 pool, which uses a different sentence segmenter and cannot recover the original run's row order;
 it is not the defect rate of the annotated gold exemplars.
 
-\paragraph{What the Defect Does to a Measured Precision.} A rate says how often
+\subsection{What the Defect Does to a Measured Precision}
+
+A rate says how often
 the defect fired, not what it costs a number. The dissociation-cost check of
 Table~\ref{tab:m-prereg} puts that question to a public analogue: SNLI premise
 groups stand in for candidates and a gold contradiction hypothesis for the
@@ -298,7 +297,6 @@ above the true one. Under that model $0.0401$ is a floor by construction, but th
 author's and that exclusion is what makes it one, so it cannot show the bias runs only
 downward and establishes no floor on this pool's precision. It signs and bounds the bias conditional on a defect rate and on a model
 of it, and does not measure this pool's.
-
 The stratum comparison does not depend on that rate, because Rules 3 and 4 lie outside the
 documented defect with their exemplar correctness assumed
 (Section~``\nameref{sec:m-candidates}''). That yields $G_{134}$ and $G_{108}$, scored under
@@ -326,7 +324,7 @@ labelling sources, whose accuracies and correlations are estimated against one
 another \citep{ratner2017snorkel}; one source whose error is a shifted marginal
 gives that estimation nothing to work from and falls outside the regime.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Predicted-Positive Counts on the 299 Annotated Pairs}
 \centering
 \small
@@ -352,7 +350,7 @@ carries every over-calling ratio this chapter reports with the count each rate
 is measured on. Every ratio is well above 1: no local 8B labeller tested is
 close to calibrated at this base rate.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Over-Calling Ratios by Labeller and Evaluation Set}
 \label{tab:overcalling}
 \centering
@@ -418,7 +416,6 @@ gate each show.
 
 Everything below is about configurations that emit a hard label on this pool; score-emitting
 models are taken up under ``\nameref{sec:r-score}.''
-
 Table~\ref{tab:feasgate} and Figure~\ref{fig:ceiling} apply the gate first to
 $8$ local configurations scored row by row against the pharmacist:
 Granite 3.3 8B (\texttt{granite3.3:8b}), Llama 3 8B (\texttt{llama3:8b}), Qwen 3 8B (\texttt{qwen3:8b}), and Qwen 3 14B (\texttt{qwen3:14b}), zero-shot and few-shot, each on
@@ -450,7 +447,9 @@ the $15$. Of the $15$ configurations, $5$ could not have rejected the null at $0
 Llama 3 8B: zero-shot (with the evaluation baseline and the replication row), few-shot, the
 deployed labeller, and both of its other wordings, plain and reversed. 
 
-\paragraph{Validating the Gate: It Fails as a Screen.} The gate validation
+\subsection{Validating the Gate: It Fails as a Screen}
+
+The gate validation
 of Table~\ref{tab:m-prereg} put the gate to the question it invites, whether a
 failed gate predicts a useless student, on public data where a student's utility
 is measurable. Its headroom precondition passed before the grid was read, the
@@ -538,7 +537,7 @@ $p$ is the smallest one-sided hypergeometric $p$ the marginal allows
 (Section~``\nameref{sec:m-feasgate}''), a precondition rather than a test unless
 observed MCC equals ceiling MCC, where it is also the exact test observed.}
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
 \centering
 \caption{The Agreement Ceiling a Labeller's Marginal Imposes}
 \includegraphics[width=0.98\linewidth]{figures/fig-ceiling.pdf}
@@ -556,7 +555,7 @@ under the prompt tested there, over-calls, and Table~\ref{tab:systems253}
 shows this project's own detector and its evaluation baseline doing the same
 thing.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Per-Pair Calls on the 253 Non-Ambiguous Pairs}
 \centering
 \small
@@ -601,7 +600,7 @@ of the three produces the clinical gap. What survives is a reporting rule: an
 over-calling multiplier reported without naming both the base rate it was
 measured against and the model that produced it is uninterpretable.
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
 
 \centering
 \caption{Labeller Positive Rate Against True Prevalence}
@@ -631,7 +630,7 @@ reverse) returns $p = 0.2624$, not significant either. Figure~\ref{fig:scale-lad
 already show, and nothing is concluded about scale in either direction.
 
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
 \centering
 \caption{Over-Calling Against Model Size in One Open-Weights Family}
 \includegraphics[width=0.98\linewidth]{figures/fig-scale-ladder.pdf}
@@ -662,7 +661,7 @@ post hoc sensitivity analysis on the same calls and involved no second data coll
 carries every ratio measured under this ablation, by model, prompt, and
 ambiguity reading.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Over-Calling by Model, Prompt, and Ambiguity Reading}
 \label{tab:promptamb}
 \centering
@@ -740,7 +739,7 @@ decline, and it is what puts their sums below the corridor. These are marginals 
 coherence, so they show only that the rate each labeller returns tracks the question it was asked,
 which is why a ratio quoted under one framing does not carry to the other.
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
 \centering
 \caption{Two Complementary Questions Put to the Same Pairs}
 \includegraphics[width=0.98\linewidth]{figures/fig-answer-polarity.pdf}
@@ -822,7 +821,9 @@ the Rules 3 and 4 rows ($0.8775$ against $0.7302$, $6$ positives
 each). That changes no registered outcome, but it is the strongest reason not to
 read the detector's ranking null as a verdict on the task.
 
-\paragraph{The Whole Graded Family, in Both Directions.} Reporting only the null
+\subsection{The Whole Graded Family, in Both Directions}
+
+Reporting only the null
 members of a family the reader cannot see is the defect this section exists to prevent, so the
 $17$ graded labeller configurations are closed here together. Sixteen of the $17$ rank above
 chance at the uncorrected $0.05$ level and $12$ of the $17$ have a bootstrap lower bound above
@@ -870,7 +871,9 @@ correct. Descriptively only, the prior-corrected soft target was worse than
 hard labels (mean delta average precision $-0.1532$, 95 percent interval $-0.2745$ to $-0.0206$) and no better than the uncorrected soft target; this is
 not a verdict on prior correction.
 
-\paragraph{Rethresholding the Marginal Does Not Recover the Ranking.} Since the
+\subsection{Rethresholding the Marginal Does Not Recover the Ranking}
+
+Since the
 teacher's graded score ranks the gold pairs while its hard label does not, the
 prevalence-matched thresholding of Table~\ref{tab:m-prereg} asked whether
 thresholding that score at the pilot's base rate, rather than at the model's own
@@ -907,11 +910,13 @@ could only have favoured a positive result, and none occurred.
 \label{sec:res-rq3}
 
 None of the three purpose-built clinical components audited is supported in what it
-was credited with. No randomisation control was run on any of them; the
+was credited with. No randomisation control was run on any of them. The
 data-randomisation control reported under ``\nameref{sec:res-rq4}'' destroys the
 weak labels and says nothing about these modules. 
 
-\paragraph{Authority Conditioning Is an Initialisation Artifact.} The parameter
+\subsection{Authority Conditioning Is an Initialisation Artifact}
+
+The parameter
 the design specifies as converging to the clinical note hierarchy is initialised
 at $1.0$ for the discharge branch and $0.5$ for the nursing branch, the exact
 pair the design specifies as learned by training. Across three seeds the discharge value
@@ -922,7 +927,9 @@ $1.52$ percent above. Each sits on a branch that is
 immediately normalised, which removes most of what a per-branch scalar can do
 and drives its gradient towards zero.
 
-\paragraph{The Rule-Type Head Is Confounded (Target in Its Input).} The rule identifier is written
+\subsection{The Rule-Type Head Is Confounded (Target in Its Input)}
+
+The rule identifier is written
 as a scaled scalar into the model's prior-feature vector and predicted from the
 same forward pass. This belongs to
 the documented family of shortcut learning \citep{geirhos2020shortcut,
@@ -935,7 +942,9 @@ which a copied input feature cannot explain, since the rule feature does not
 depend on the cohort. They are not established to be valid and are not
 reported.
 
-\paragraph{Harm Estimation Was Never Trained.} The guideline bank is one randomly
+\subsection{Harm Estimation Was Never Trained}
+
+The guideline bank is one randomly
 initialised parameter matrix, there is no corpus and no retrieval step, and the
 harm head does not appear in the training objective. Over the 299 annotated
 pairs its output ranges from $0.3977$ to $0.6096$, a band
@@ -968,7 +977,7 @@ be misleading here: at its configured threshold the detector labels most of the
 $241$ clear negatives positive as well, which is why a mean recall of $0.7778$ sits alongside a
 mean precision of only $0.0424$ and a mean $\kappa$ below zero.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Decontaminated Detector on the 253 Non-Ambiguous Pairs}
 \centering
 \small
@@ -993,7 +1002,7 @@ Weak labeller, 0/1 score (ref.) & 0.5185 & & & \\
 \label{tab:decontam}
 \end{table}
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Operating Point of the Decontaminated Detector}
 \centering
 \small
@@ -1047,7 +1056,9 @@ student minus teacher is $0.0090$, 95 percent interval $-0.1768$ to $0.1949$, wh
 Table~\ref{tab:control299} puts the control model and the subject-overlap run side by
 side on $G_{299}$ and on $G_{134}$.
 
-\paragraph{The Data-Randomisation Control.} Chapter~\ref{ch:lit} reviews the
+\subsection{The Data-Randomisation Control}
+
+Chapter~\ref{ch:lit} reviews the
 data-randomisation sanity check and none of the designs it reviews had been run
 here. That one has since been run, pre-registered, as the retrain above with the
 training pool's label vector permuted once across rows at a seed fixed before the
@@ -1161,7 +1172,9 @@ an AUROC of $0.4940$ on the $299$ pairs (row-level 95 percent interval $0.4087$ 
 $0.4090$ to $0.5808$). The decontaminated ensemble has no score for those pairs, so that reading does not exist for
 it.
 
-\textbf{The tipping point read from the interval.} The counts above follow the point estimate, but the bounded null
+\subsection{The Tipping Point Read From the Interval}
+
+The counts above follow the point estimate, but the bounded null
 is defined by the interval: the 95 percent upper end stays below the simulated Mann-Whitney floor $0.7466$. A further pre-registered check repeated the greedy search on $G_{253}$ and read the upper end after each relabel, in both directions of error and with the floor held at $0.7466$. The run first
 reproduced both row-level intervals to four decimal places. For the decontaminated ensemble, 1 confirmed positive
 relabelled negative lifts the upper end to $0.7422$ and a second lifts it to $0.7760$; 1 negative relabelled positive
@@ -1187,7 +1200,9 @@ reproducible labels ($0.5571$); relabelling negatives as positive takes 6 ($0.51
 of the bounded null's definition, 1 or 2 targeted relabels turn the reading inconclusive, and 3 to 6 turn it into a
 rejection of chance.
 
-\textbf{Pairs that share an admission or a subject.} The check's third part answers whether the intervals above are
+\subsection{Pairs That Share an Admission or a Subject}
+
+The check's third part answers whether the intervals above are
 too narrow. The $253$ pairs of $G_{253}$ come from $231$ admissions and $225$ subjects; $20$ admissions and $24$
 subjects hold more than one pair, and none holds more than $4$. Resampling whole admissions, and separately whole
 subjects, in place of single pairs gives the decontaminated ensemble upper ends of $0.6996$ and $0.6995$, against
@@ -1197,7 +1212,9 @@ upper ends are $0.7034$ and $0.7196$ at seed 42, reported above, against $0.6971
 With so few shared clusters that is the expected result. The check's rule, fixed before the run, required all four clustered upper ends to stay below the simulated Mann-Whitney floor $0.7466$. All four do, the closest by $0.0236$, so the check met its rule, and its validity condition, the row-level intervals at four decimal places, was satisfied. After the result was seen, and outside the registered rule, the four were also compared with $0.7318$, the
 alternate construction's two-sided Mann-Whitney floor, and all four lie below it.
 
-\textbf{What the interval's own coverage does to the margin.} The bounded null is a statement about
+\subsection{What the Interval's Own Coverage Does to the Margin}
+
+The bounded null is a statement about
 an upper end, so the calibration of that upper end is part of the claim. Measured on the power
 simulation's pool at $12$ positives and $241$ negatives, the interval this thesis calls a 95 percent
 interval covers the true AUROC between $0.9165$ and $0.9345$ of the time across five true values
@@ -1213,10 +1230,11 @@ reading: the first alone would overstate the damage to the bounded null and the 
 \subsection{The Paired Comparison}
 
 Table~\ref{tab:delong} gives DeLong's paired test of the control model against ACCORD's
-subject-overlap run, on the same pairs, for each seed, the ensemble, and the $G_{134}$ stratum.
+subject-overlap run, on the same pairs, for each seed, the ensemble, and the $G_{134}$ stratum. The standard error exceeds the difference in every row, by many times in the first two.
+None of the five approaches significance.
 
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Paired Receiver Operating Characteristic Comparisons by DeLong Test}
 \centering
 \small
@@ -1237,17 +1255,32 @@ $G_{134}$ & Control ensemble  & 0.5469 & 0.5078 & $0.0391$  & 0.0496 & $0.7881$ 
 \label{tab:delong}
 \end{table}
 
-The standard error exceeds the difference in every row, by many times in the first two, and
-none of the five approaches significance.
-
 \subsection{Reference Baselines: Bag-of-Words and Off-the-Shelf Natural Language Inference}
 
 Table~\ref{tab:baselines} scores a bag-of-words classifier trained on the weak labels and an
 off-the-shelf NLI model trained on no label from this pipeline. Both are scored
 on the $G_{299}$, $G_{253}$, and $G_{134}$ sets the detector is scored on,
-alongside a majority-class predictor that fixes the no-skill line for average precision.
+alongside a majority-class predictor that fixes the no-skill line for average precision. In Table~\ref{tab:baselines}, TF-IDF plus logistic regression has a descriptively higher AUROC than every
+$G_{299}$ and $G_{134}$ neural configuration in Table~\ref{tab:control299}, an
+ordering no test here resolves, and puts $2$ true contradictions in its top
+15 on both sets. The same fitted classifier was also scored on $G_{253}$:
+AUROC $0.5730$, AP $0.1651$, against a no-skill line of $0.0474$. The
+pre-registered bag-of-words permutation test (one-sided, 10,000 draws against the
+gold labels, scores held fixed) gives this baseline's average precision
+$p = 0.0109$ on $G_{299}$ and
+$p = 0.0159$ on $G_{253}$, both below $0.05$; the same test on AUROC is not significant on
+either set, $p = 0.1944$ on $G_{299}$ and $p = 0.1970$ on $G_{253}$. Average
+precision was chosen as this test's statistic after its value was
+known. The pre-registered bag-of-words robustness checks found the average-precision
+result survives $11$ of $12$ leave-one-positive-out drops and comes
+from a training set sharing $0$ pairs and $0$ subjects with gold. The
+off-the-shelf NLI model, never trained on the weak labels, is also
+significant on average precision when each system is tested against its own
+label-permutation null ($p = 0.0134$ on $G_{253}$, $0.0120$ on
+$G_{299}$), while the decontaminated ensemble's average precision, $0.0598$, is not
+above its permutation null ($p = 0.4629$).
 
-\begin{table}[!htp]
+\begin{table}[H]
 \caption{Reference Baselines on the Annotated Pairs}
 \centering
 \small
@@ -1271,25 +1304,6 @@ $G_{134}$ & Majority class                  & 0.5000 & 0.0448 & n/a \\
 \label{tab:baselines}
 \end{table}
 
-In Table~\ref{tab:baselines}, TF-IDF plus logistic regression has a descriptively higher AUROC than every
-$G_{299}$ and $G_{134}$ neural configuration in Table~\ref{tab:control299}, an
-ordering no test here resolves, and puts $2$ true contradictions in its top
-15 on both sets. The same fitted classifier was also scored on $G_{253}$:
-AUROC $0.5730$, AP $0.1651$, against a no-skill line of $0.0474$. The
-pre-registered bag-of-words permutation test (one-sided, 10,000 draws against the
-gold labels, scores held fixed) gives this baseline's average precision
-$p = 0.0109$ on $G_{299}$ and
-$p = 0.0159$ on $G_{253}$, both below $0.05$; the same test on AUROC is not significant on
-either set, $p = 0.1944$ on $G_{299}$ and $p = 0.1970$ on $G_{253}$. Average
-precision was chosen as this test's statistic after its value was
-known. The pre-registered bag-of-words robustness checks found the average-precision
-result survives $11$ of $12$ leave-one-positive-out drops and comes
-from a training set sharing $0$ pairs and $0$ subjects with gold. The
-off-the-shelf NLI model, never trained on the weak labels, is also
-significant on average precision when each system is tested against its own
-label-permutation null ($p = 0.0134$ on $G_{253}$, $0.0120$ on
-$G_{299}$), while the decontaminated ensemble's average precision, $0.0598$, is not
-above its permutation null ($p = 0.4629$).
 
 The first pre-registered paired test swapped raw scores between systems and separated TF-IDF from
 the decontaminated ensemble at $p < 0.0001$, while the same statistic gave the NLI model against the ensemble
@@ -1344,7 +1358,7 @@ was very good, so the null does not establish that the task is unsolvable.
 It does establish that this pipeline produced a point estimate far below the
 detectable range. The annotation effort a future attempt needs is set out under ``\nameref{sec:conc-future}.''
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \caption{Minimum Detectable Area Under the Curve by Evaluation Size}
 \includegraphics[width=0.98\linewidth]{figures/fig-power.pdf}
@@ -1467,7 +1481,7 @@ balanced accuracy despite the name. Matthews correlation \citep{matthews1975mcc}
 in the confusion cells and has to be checked numerically. None of this is new
 \citep{feinstein1990paradoxes,cicchetti1990resolving,delgado2019kappa}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Matthews Correlation on the 253 Non-Ambiguous Pairs}
 \centering
 \small
@@ -1483,15 +1497,6 @@ Llama 3 8B evaluation baseline & $11 + 231 = 242$ & $-0.0436$ & $-0.2337$ to $0.
 \label{tab:mcc}
 \end{table}
 
-\begin{figure}[!tbp]
-
-\centering
-\caption{Headline Estimates Against Chance}
-\includegraphics[width=0.98\linewidth]{figures/fig-forest.pdf}
-\label{fig:forest}
-\apanote{Headline estimates on the clinical pairs, one panel per unit, each on its own scale. AUROC rows are the decontaminated ensemble with percentile bootstrap intervals, and every interval includes chance. Each row carries its own shaded band, the range that row's evaluation could detect at 80 percent power: the simulated Mann-Whitney floor $0.7466$ at $12$ positives, and the analytic floor $0.8274$ at the $6$ positives of the Rules 3 and 4 stratum. The labeller's correlation is shown against its ceiling.}
-\end{figure}
-
 ACCORD's stored per-pair decision and the Llama 3 8B evaluation baseline differ from zero by less
 than $0.05$, and both 95 percent bootstrap intervals contain zero (Table~\ref{tab:mcc}),
 overlapping over almost their whole length; Figure~\ref{fig:forest} is that analysis in one view.
@@ -1503,4 +1508,13 @@ interval adds no valid test on top of the hypergeometric one: at that flag rate 
 resample still flags almost every confirmed case and returns a positive MCC. The gate was not run
 on the ACCORD row, so no ceiling claim is made there. The sample-size limit concerns the 12
 positives, not the over-calling measured on the $241$ clear negatives.
+
+\begin{figure}[H]
+
+\centering
+\caption{Headline Estimates Against Chance}
+\includegraphics[width=0.98\linewidth]{figures/fig-forest.pdf}
+\label{fig:forest}
+\apanote{Headline estimates on the clinical pairs, one panel per unit, each on its own scale. AUROC rows are the decontaminated ensemble with percentile bootstrap intervals, and every interval includes chance. Each row carries its own shaded band, the range that row's evaluation could detect at 80 percent power: the simulated Mann-Whitney floor $0.7466$ at $12$ positives, and the analytic floor $0.8274$ at the $6$ positives of the Rules 3 and 4 stratum. The labeller's correlation is shown against its ceiling.}
+\end{figure}
 

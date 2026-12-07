@@ -66,7 +66,6 @@ documented harm when continued inappropriately. Admissions enter if any ICD-9 co
 \texttt{428}. A prefix match on a billing code is weaker than the physiologic criteria a clinical
 study would use: it over-includes comorbid admissions and under-includes admissions where the
 condition was present but uncoded.
-
 One further clinical filter applies, a positive length of stay. Applying the prefix match alone
 returns 13,608 heart failure admissions; after the length-of-stay filter 13,597 remain, of which
 10,143 belong to distinct subjects.
@@ -79,7 +78,6 @@ bedside, while a discharge summary instructing that the same diuretic be continu
 stated dose is an order governing the patient after discharge. A disagreement between the
 two is asymmetric, because only one of them is the document the patient and the receiving
 clinician act on.
-
 A three-role partition adding a physician or admission note was tried and dropped: physician note
 types in MIMIC-III are unevenly populated across the covered period, and requiring three roles at
 once intersects three sparse conditions, so no configuration reached usable coverage. Dropping the
@@ -112,7 +110,7 @@ does not carry. That is the cohort the mining rules run against, and
 Figure~\ref{fig:cohort-flow} carries the whole path from the source database to
 the confirmed contradictions.
 
-\begin{figure}[!t]
+\begin{figure}[H]
 
 \centering
 \caption{Cohort Flow From the Source Database to the Evaluated Sets}
@@ -169,12 +167,12 @@ detected, since two mentions of the same drug in one note are otherwise indistin
 Because candidates concentrate within admissions and the patient population has repeat admissions, a
 row-level split would place candidates sharing a nursing note, a discharge summary, an admission, or
 a patient on both sides.  Every split the rebuild and the plain control model draw is disjoint by \texttt{SUBJECT\_ID}, asserted in code rather than assumed:
-\[
+\begin{equation}
 S_{\text{train}} \cap S_{\text{val}} = S_{\text{train}} \cap S_{\text{test}}
 = S_{\text{val}} \cap S_{\text{test}} = \varnothing ,
 \qquad
 S_{\text{train}} \cup S_{\text{val}} \cup S_{\text{test}} = S .
-\]
+\end{equation}
  Disjointness by row, or even by admission, is weaker than disjointness by subject, since a subject can contribute one admission to the gold set and another to the weak-labelled pool. The subject-overlap run is that case: gold pairs were removed from its training pool by row only. For that reason the control
 training pool of Section~``\nameref{sec:m-control-model}'' excludes, by assertion, every weak-label
 row whose subject appears in the gold set.
@@ -186,7 +184,6 @@ row whose subject appears in the gold set.
 
 True cross-note medication contradictions are rare and exhaustive human review is
 infeasible, so candidate mining is the standard response: a cheap, high-recall, low-precision rule set narrows the space to a pool a human or a model can examine. The rules are meant to be transparent, each candidate carrying a reason, and enriching, the base rate inside the pool exceeding the rate outside it; accuracy is not asked of them.
-
 Let admission $a$ have a nursing note $N_a$ and a discharge summary $D_a$, with mention sets
 $M(N_a)$ and $M(D_a)$. Each mention $m$ carries a normalised drug $\mathrm{drug}(m)$, an action
 label $\mathrm{act}(m) \in \{\textsc{cess}, \textsc{cont}, \textsc{init}, \textsc{dose},
@@ -204,14 +201,13 @@ and $\mathrm{act}(m_D)$ are the two actions that made it hold.
 Rule 1 fires when the same drug appears in both notes and the action sets disagree in a specific
 direction. With $A_N = \{\mathrm{act}(m) : m \in M(N_a),\ \mathrm{drug}(m) = d\}$ and $A_D$ defined
 analogously,
-\[
+\begin{equation}
 T_1(a,d) =
 (\textsc{cont} \in A_N \wedge \textsc{cess} \in A_D)
 \;\vee\;
 (\textsc{cess} \in A_N \wedge \textsc{cont} \in A_D).
-\]
+\end{equation}
 The rule fires if some mention on each side carries the required action, which suits a high-recall trigger and makes exemplar selection non-trivial.
-
 Rule 2 relaxes drug identity to pharmacologic class, so two different agents in one class, one
 continued and one ceased across the notes, can be flagged as a substitution documented on one side
 only. It uses a hand-written class dictionary covering the major heart-failure classes, plus a guard
@@ -224,23 +220,23 @@ terminology such as ATC or RxNorm, and has no mechanism for cross-class interact
 
 Rule 3 fires when the same drug carries a parseable numeric dose in both notes, the doses reduce to
 the same canonical unit, and they differ by more than a fixed fraction of the larger value:
-\[
+\begin{equation}
 T_3(a,d) = \exists\,(m_N, m_D):\
 \mathrm{unit}(m_N) = \mathrm{unit}(m_D)\ \wedge\
 \frac{\max - \min}{\max} > \tau ,
-\]
+\end{equation}
 with $\tau$ fixed at $0.20$ in the mining implementation. The threshold is untuned and not clinically grounded, since a given
 proportional change in a statin dose and the same change in a warfarin dose are not comparable
 events. The rebuild's Rule 3 exemplar is the pair achieving the largest proportional difference.
 
 Rule 4 fires when a drug receives a cessation action in the nursing note and is absent from every
 extracted mention in the discharge summary, classified or not:
-\begin{multline*}
+\begin{multline}
 T_4(a,d) =
 \bigl(\exists\, m \in M(N_a):\ \mathrm{drug}(m) = d \wedge \mathrm{act}(m) = \textsc{cess}\bigr) \\
 \;\wedge\;
 d \notin \{\mathrm{drug}(m) : m \in M(D_a)\}.
-\end{multline*}
+\end{multline}
 This is the clinically most interesting rule and the weakest in evidence, since absence is not a
 decision: a drug held at the bedside and never mentioned again may have been deliberately
 discontinued and correctly omitted, or dropped by oversight, and the rule cannot tell them apart. It
@@ -287,12 +283,12 @@ terms \citep{sculley2015debt}.
 
 The rebuild selects, on each side independently, among the mentions whose action equals
 the action required by that candidate's conflict branch:
-\[
+\begin{multline}
 E_r^{\text{new}}(a,d) = \Bigl(\arg\min_{m \in C_N} \delta(m),\;
 \arg\min_{m \in C_D} \delta(m)\Bigr),
-\quad
+\\
 C_X = \{m : \mathrm{drug}(m) = d,\ \mathrm{act}(m) = \rho_X\},
-\]
+\end{multline}
 where $(\rho_N, \rho_D)$ is the action pair required by the branch that fired and $\delta(m)$ is
 the character distance from $m$ to the nearest dose-bearing mention in the same note. The tie-break is an unvalidated heuristic, on the rationale that a mention next to a dose is more
 likely an instruction than a passing reference, with the earliest qualifying sentence as fallback.
@@ -487,7 +483,9 @@ rating; and, for contradictions, an ordinal danger rating. The annotator saw the
 pair and the rule that generated the candidate, the same evidence the weak labeller and
 the detector saw. Annotation ran in two passes separated by a two-week washout, which controls for within-session drift and fatigue and for nothing else.
 
-\paragraph{No Blinding Was Performed.} No step of the gold standard's
+\subsection{No Blinding Was Performed}
+
+No step of the gold standard's
 construction was blinded, and three facts on record describe an unblinded
 determination. First, the annotator saw the identifier of the rule that generated
 each candidate. That identifier is itself a model input: the prior-feature
@@ -506,7 +504,9 @@ holding the hypothesis beside the annotator for every judgement. The two-pass
 washout does not address any of the three. Chapter~\ref{ch:conclusion},
 Section~``\nameref{sec:disc-limits},'' states what the absence costs.
 
-\paragraph{No Sample Size Justification Exists.} No calculation in this project
+\subsection{No Sample Size Justification Exists}
+
+No calculation in this project
 takes a target effect and returns a required $n$. The figure of $300$ sampled
 pairs carries no recorded rationale; what was fixed in advance was the allocation
 across the four rules, proportional to each rule's share of the pool, not the
@@ -540,7 +540,6 @@ Intra-rater agreement is not a fallback either. The two-pass protocol did not pr
 comparable sets of judgements: the annotation file stores one final label per pair, the
 second pass overwrote the first, and no file keeps the two passes separately, so no
 reliability figure can be computed from the record. 
-
 Table~\ref{tab:m-strata} introduces the evaluation strata and the symbols the rest of the thesis uses
 for them. Each stratum is fixed by annotation label and rule membership before any score is computed.
 $G_{134}$ and $G_{108}$ are subsets of $G_{299}$, and each holds half of the confirmed contradictions;
@@ -579,7 +578,7 @@ check was fixed before its run is stated in Section~``\nameref{sec:m-prereg}.''
 \subsection{Research Question 1: What the Pool's Measured Precision Estimates}
 \label{sec:m-control-rq1}
 
-\textbf{Condition.} If the exemplar selector agrees with its own trigger on substantially every
+If the exemplar selector agrees with its own trigger on substantially every
 action-conflict candidate, the pharmacist judged the evidence that caused the candidate to exist,
 and the measured precision estimates the pool's precision. If it does not agree, the pharmacist judged sentences that need not contain the conflict, and the measured precision is a biased estimate of the pool's precision. Which way it is biased the data collected cannot determine, and the dissociation-cost check does not determine it either. That check plants the defect on a public analogue under a model in which a wrong exemplar can only hide a contradiction and never manufacture one, so under that model a measured precision is a floor on the true one by construction rather than by measurement. Because the model admits no false confirmation, and a positionally chosen pair in the real pipeline can look contradictory when the pair that fired the trigger is not a true contradiction, the check cannot show that the bias runs only downward here. The audit instruments both selectors and records, for every action-conflict candidate, whether the
 positional exemplar's action pair matched the pair required by the branch that fired, and whether
@@ -597,7 +596,7 @@ of Section~``\nameref{sec:m-mde},'' a failure to show a difference cannot establ
 \subsection{Research Question 2: Whether the Labeller's Error Is Noise or Prior}
 \label{sec:m-control-rq2}
 
-\textbf{Condition.} If a weak labeller's error were noise, its marginal would approximate the true
+If a weak labeller's error were noise, its marginal would approximate the true
 base rate and its mistakes would spread across classes. If its marginal sits far above the base
 rate, the error is a prior shift, and no downstream aggregation removes a shifted marginal:
 aggregation needs several sources (Chapter~\ref{ch:lit}). One source with a systematic prior shift gives
@@ -685,7 +684,6 @@ sequence below are therefore those other records, not unreported checks, apart f
 identifiers spent on those unreported scale-ladder and prospective attempts. One registration
 carries no identifier at all: the data-randomisation control was committed as a named control
 rather than into that sequence, and the table lists it without one.
-
 Every other check was specified after results were seen. None had a threshold fixed in
 advance: the feasibility gate, the ambiguous-positive reading, both tipping-point readings on the
 subject-overlap run, the public sweep decomposition, the choice of average precision as the
@@ -693,7 +691,9 @@ bag-of-words permutation test's headline statistic, the RQ3 code audits, the rul
 Fisher test with its exact power, the synthetic assertion fixtures, the Monte Carlo cross-check of the minimum detectable AUROC, the subject-overlap run's threshold sweep, the
 ceiling in the bounded null's definition, and the Spearman tests.
 
-\paragraph{Reported Measures That Appear in No Pre-Registration.} The list above names
+\subsection{Reported Measures That Appear in No Pre-Registration}
+
+The list above names
 checks. Eight \emph{measures} appear in no pre-registration and are not on that list either:
 Cohen's $\kappa$, expected calibration error, balanced accuracy, prevalence-adjusted bias-adjusted kappa, the odds ratio of the rule-group Fisher test, the danger rating used as a
 Spearman target, the best Matthews correlation returned by the threshold sweep, and the
@@ -790,7 +790,7 @@ than one value. \\
 \subsection{Research Question 3: Whether the Running Code Contains What It Is Credited With}
 \label{sec:m-control-rq3}
 
-\textbf{Condition.} A component credited with a semantic contribution must, at minimum, exist in the
+A component credited with a semantic contribution must, at minimum, exist in the
 running code with learned parameters, receive a loss signal, and take an input the credited target is
 not trivially derivable from. A credited parameter that sits at initialisation falsifies the credit;
 a metric whose target is written into its own input is confounded
@@ -806,7 +806,7 @@ not known.
 
 \subsection{Research Question 4: Whether the Detector's Null Is Real}
 
-\textbf{Condition.} A null result is evidence only if the instrument that produced it can be shown
+A null result is evidence only if the instrument that produced it can be shown
 to resolve an effect of comparable size, and only if the evaluation had enough power to see one.
 For the contradiction evaluation that is the minimum detectable effect and the power simulation
 (Section~``\nameref{sec:m-mde}''). The null survives this check only in bounded form: it can exclude
@@ -814,7 +814,7 @@ effects above the resolvable floor and cannot speak to effects below it.
 
 \subsection{Base-Rate Comparison for the Low-Prevalence Metrics}
 
-\textbf{Condition.} Balanced accuracy, PABAK, $\kappa$, and MCC depend on prevalence as well as on
+Balanced accuracy, PABAK, $\kappa$, and MCC depend on prevalence as well as on
 discrimination, so a value of any of them is uninterpretable without the value the same statistic
 takes for a trivial predictor on the same margins. No prevalence-dependent metric is reported alone
 here. Each hard-label MCC and $\kappa$ appears beside the ceiling the same statistic can reach on
@@ -844,7 +844,6 @@ count is stored, none is quoted, and that interval is read as computed over the 
 less an unrecorded number of degenerate draws. A separate bootstrap of $G_{134}$, not printed in this
 thesis, does record its discards, $20$ of $10{,}000$, a rate of $0.002$, the only direct measurement
 of that rate in this work.
-
 Two systems scored on the same rows produce correlated ROC curves, so an unpaired comparison
 overstates the variance of their difference. Comparisons between the control model and the
 detector, and between individual seeds and the detector, use the DeLong test for correlated areas
@@ -859,14 +858,17 @@ is not a sample size justification (Section~``\nameref{sec:m-gold}''): the set w
 fixed when every figure below was computed, and nothing here derives a required $n$ from a
 target effect. Under the null of no discrimination, the standard error of an AUROC
 estimate with $n_+$ positives and $n_-$ negatives is approximated by
-\[
+\begin{equation}
 \mathrm{SE}_0 = \sqrt{\frac{n_+ + n_- + 1}{12\, n_+ n_-}} ,
-\]
+\end{equation}
 with $\alpha = 0.05$ and power $0.80$ throughout. The table's minimum detectable AUROC column solves the
 standard power condition \citep{hanley1982meaning}, which splits the two terms of the requirement: the critical
 value of the test is set under the null, so the significance term takes the standard error at the null and
 only the power term takes the standard error $\mathrm{SE}(a)$ at the alternative, giving
-$a - 0.5 \geq z_{1-\alpha/2}\, \mathrm{SE}_0 + z_{1-\beta}\, \mathrm{SE}(a)$, solved for the smallest
+\begin{equation}
+a - 0.5 \geq z_{1-\alpha/2}\, \mathrm{SE}_0 + z_{1-\beta}\, \mathrm{SE}(a),
+\end{equation}
+solved for the smallest
 $a$ by search because the sampling variance behind $\mathrm{SE}(a)$ \citep{hanley1982meaning} depends on
 $a$. The two standard errors are one convention, not two approximations: at $a = 0.5$ that sampling variance
 has $Q_1 = Q_2 = 1/3$ and collapses exactly to $\mathrm{SE}_0$. Since $\mathrm{SE}(a) < \mathrm{SE}_0$ for
@@ -989,14 +991,20 @@ the rest.
 \section{Data Use, Ethics, and Compliance}
 \label{sec:m-ethics}
 
-\paragraph{The Annotator.} The gold standard was produced by one board-certified pharmacist, who
+\subsection{The Annotator}
+
+The gold standard was produced by one board-certified pharmacist, who
 read each pair on the author's screen, in the author's presence, and gave a judgement the author recorded. No file was transferred, printed, or photographed, and nothing was retained.
 No re-identification was attempted and nothing was
 joined against MIMIC-III at the patient level.
 
-\paragraph{Note Text and Third-Party Transmission.} Sentence pairs extracted from MIMIC-III notes were sent to hosted language model services in several runs earlier in this project. Every result obtained that way is withdrawn from every table and figure, and none is reported here. The Credentialed Data Use Agreement governing this data, and PhysioNet's guidance of 24 September 2025 on the use of MIMIC data with large language models and online services \citep{physionet2025llm}, permit a hosted service only where zero data retention, no training on the data, and no human review can be verified. This project could not verify those conditions for the hosted runs it had made. Whether those transmissions were consistent with the agreement is a determination for PhysioNet and for the institution, not one this thesis makes. The record of what was sent, by which route, and when, is retained and available to either on request. Credentialed files, including one joining note sentences to weak labels, were at one point held in the author's institutional cloud storage rather than on the local machine; that is the exception to the file handling described above.
+\subsection{Note Text and Third-Party Transmission}
 
-\paragraph{Clinical Status and Code Contribution.} Nothing in this thesis has been validated for
+Sentence pairs extracted from MIMIC-III notes were sent to hosted language model services in several runs earlier in this project. Every result obtained that way is withdrawn from every table and figure, and none is reported here. The Credentialed Data Use Agreement governing this data, and PhysioNet's guidance of 24 September 2025 on the use of MIMIC data with large language models and online services \citep{physionet2025llm}, permit a hosted service only where zero data retention, no training on the data, and no human review can be verified. This project could not verify those conditions for the hosted runs it had made. Whether those transmissions were consistent with the agreement is a determination for PhysioNet and for the institution, not one this thesis makes. The record of what was sent, by which route, and when, is retained and available to either on request. Credentialed files, including one joining note sentences to weak labels, were at one point held in the author's institutional cloud storage rather than on the local machine; that is the exception to the file handling described above.
+
+\subsection{Clinical Status and Code Contribution}
+
+Nothing in this thesis has been validated for
 clinical use or supports deployment in any care setting. The analysis code is released, with one gap: the deployed weak-labelling run of Section~``\nameref{sec:m-weak}'' cannot be repeated. That run produced two numbers nobody can regenerate: $1{,}425$ positive labels in the $1{,}679$-row weak-labelled pool
 and the $261$ of $299$ marginal that Chapter~\ref{ch:results} reports. The
 reproducible-labeller retrain (pre-registered) replaces those labels with ones

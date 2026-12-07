@@ -43,7 +43,6 @@ takes one checkable instance as its object: a \emph{cross-note medication contra
 disagreement about a specific drug between a nursing progress note and the discharge summary of
 the same admission, in the Medical Information Mart for Intensive Care
 \citep[MIMIC-III;][]{johnson2016mimic} under PhysioNet credentialed use. No note text or identifier is reported.
-
 The phenomenon is confirmed but rare. The pharmacist annotated $299$ candidate pairs and
 confirmed $12$, a base rate of $0.0401$ in a pool four hand-written rules had already enriched;
 the $253$ pairs not marked ambiguous hold the same $12$ positives, a rate of $0.0474$. The two
@@ -60,7 +59,6 @@ ACCORD throughout this thesis, over a domain-pretrained clinical encoder
 \citep{gu2021biomedbert,alsentzer2019clinicalbert}; and (4) evaluate against the expert
 annotations. Chapter~\ref{ch:lit} traces the literature behind each step, and this project
 executed it end to end (Figure~\ref{fig:pipeline-status}).
-
 As first executed, no stage came with a check on the number it reported: the candidate miner did
 not assert that its displayed evidence triggered the candidate; the weak labeller's marginal was
 not set against a measured base rate; no credited architectural component was audited in the code
@@ -71,7 +69,7 @@ ceiling with the measured agreement, a comparison between rule strata, and a pow
 Headline results are the area under the receiver operating characteristic curve (AUROC), the
 Matthews correlation coefficient (MCC), and average precision.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 
 \centering
 \caption{The Four Pipeline Stages and What Each Check Found}
@@ -80,7 +78,7 @@ Matthews correlation coefficient (MCC), and average precision.
 \apanote{The four stages, numbered as in the text: (1) candidate mining, (2) weak supervision, (3) architecture, and (4) evaluation, each drawn with the verdict its check returned and stated in the research questions below. The vertical rail labelled ``the same selected exemplar'' marks shared input, not a failed check: stages $2$, $3$, and $4$ each consumed the exemplar stage $1$ selected by position.}
 \end{figure}
 
-\begin{figure}[!tbp]
+\begin{figure}[H]
 
 \centering
 \caption{Five Readings of the Exemplar Defect Rate}
@@ -180,7 +178,8 @@ The methods applied here are not novel, and Chapter~\ref{ch:lit} attributes each
 \citep{cohen1960kappa,feinstein1990paradoxes,cicchetti1990resolving,byrt1993pabak,kaufman2012leakage};
 what is new is the measurement on this pipeline. Three contributions follow. Sample size limits the first through the evaluation
 verdict (RQ4), and the second because its one surviving direction rests on 5 and 7
-labellers.
+labellers. The detector's ranking null is a supporting result, and Chapter~\ref{ch:results} reports it with
+the two inconclusive checks that bear on it.
 
 \begin{enumerate}
 \item \textbf{A stage-by-stage audit.} The four stage verdicts of RQ1 to RQ4 and
@@ -223,9 +222,6 @@ trigger set, once the candidate schema records which mention fired. A synthetic 
 Chapter~\ref{ch:results}; it shows the check works and is silent on how often the defect occurred
 here.
 \end{enumerate}
-
-The detector's ranking null is a supporting result, and Chapter~\ref{ch:results} reports it with
-the two inconclusive checks that bear on it.
 
 \section{What This Thesis Does Not Claim}
 \label{sec:intro-notclaim}

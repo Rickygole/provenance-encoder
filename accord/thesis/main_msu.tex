@@ -56,7 +56,28 @@
 \renewcommand{\cftchapdotsep}{\cftdotsep}
 \renewcommand{\cftchappresnum}{Chapter }
 \renewcommand{\cftchapaftersnum}{:}
-\setlength{\cftchapnumwidth}{6.4em}
+\setlength{\cftchapnumwidth}{0pt}
+% ETD second-round edits: the template prints "Table 1 Title" and
+% "Figure 1 Title" with one word space after the number, and every list line
+% one double space from the next with no extra skip before chapter entries.
+% tocloft boxes the number to a fixed width, which left a wide gap after
+% "Table 1", so the number is set at its natural width followed by one space.
+\renewcommand{\cftchapaftersnum}{:\ }
+\renewcommand{\cfttabaftersnum}{\ }
+\renewcommand{\cftfigaftersnum}{\ }
+\setlength{\cftbeforechapskip}{0pt}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftbeforetabskip}{0pt}
+\setlength{\cftbeforefigskip}{0pt}
+\renewcommand{\cftdotsep}{1}
+\setlength{\cftsecindent}{0.5in}
+\setlength{\cftsubsecindent}{1in}
+\setlength{\cftsecnumwidth}{0pt}
+\setlength{\cftsubsecnumwidth}{0pt}
+\makeatletter
+\renewcommand{\numberline}[1]{\@cftbsnum #1\@cftasnum\@cftasnumb}
+\makeatother
 % Three-digit page numbers touched the dot leaders at the default width.
 \makeatletter\renewcommand{\@pnumwidth}{2.2em}\renewcommand{\@tocrmarg}{3.2em}\makeatother
 % List of Tables / List of Figures entries read "Table 1 Title" / "Figure 1 Title"
@@ -64,8 +85,8 @@
 % number, and the entries sit flush left.
 \renewcommand{\cfttabpresnum}{Table }
 \renewcommand{\cftfigpresnum}{Figure }
-\setlength{\cfttabnumwidth}{5em}
-\setlength{\cftfignumwidth}{5.6em}
+\setlength{\cfttabnumwidth}{0pt}
+\setlength{\cftfignumwidth}{0pt}
 \setlength{\cfttabindent}{0pt}
 \setlength{\cftfigindent}{0pt}
 % The handbook requires one font family throughout, including references.
@@ -278,12 +299,14 @@
 % not carry. The negative before-length here cancels that strut so a chapter
 % page's text block starts level with a body page's.
 \titlespacing*{\chapter}{0pt}{-23.9pt}{0pt}
+% ETD second-round edits: no extra line space above or below any heading;
+% each heading sits one double space from the text around it.
 
 \titleformat{\section}{\normalfont\bfseries\normalsize}{}{0pt}{}
-\titlespacing*{\section}{0pt}{\baselineskip}{0.4\baselineskip}
+\titlespacing*{\section}{0pt}{0pt}{0pt}
 
 \titleformat{\subsection}{\normalfont\bfseries\itshape\normalsize}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{0.75\baselineskip}{0.35\baselineskip}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
 
 % Run-in \paragraph headings, APA level 4: bold, indented 0.5in, text follows on
 % the same line.
@@ -297,15 +320,15 @@
 % short optional caption argument, where given, is what the List of Tables /
 % Figures shows.
 \captionsetup[figure]{labelsep=newline,labelfont=bf,textfont=it,
-  font={normalsize,stretch=1},justification=raggedright,singlelinecheck=false,
-  position=top,skip=\baselineskip}
+  font={normalsize,stretch=1.667},justification=raggedright,singlelinecheck=false,
+  position=top,skip=0.5\baselineskip}
 \captionsetup[table]{labelsep=newline,labelfont=bf,textfont=it,
-  font={normalsize,stretch=1},justification=raggedright,singlelinecheck=false,
-  position=top,skip=\baselineskip}
+  font={normalsize,stretch=1.667},justification=raggedright,singlelinecheck=false,
+  position=top,skip=0.5\baselineskip}
 % A longtable's caption is set in the table's own width, which starts a point and a half left of
 % the text block; pin it to the margin like every other caption.
 \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
-\captionsetup[longtable]{labelsep=newline,labelfont=bf,textfont=it,justification=raggedright,singlelinecheck=false,margin=0pt}
+\captionsetup[longtable]{labelsep=newline,labelfont=bf,textfont=it,font={normalsize,stretch=1.667},justification=raggedright,singlelinecheck=false,margin=0pt}
 % Notes below a table or figure: APA 7 sets an italic "Note." with a period.
 % Double-spaced at body size: the handbook excepts only footnotes and
 % endnotes from double spacing, and a table note is neither. The one note
@@ -316,8 +339,12 @@
   \par\vspace{0.25\baselineskip}%
   \begingroup\normalsize\doublespacing\RaggedRight\noindent \textit{Note.} #1\par\endgroup}
 
-\setlist[itemize]{leftmargin=1.4em,itemsep=0.35\baselineskip,topsep=0.25\baselineskip}
-\setlist[enumerate]{leftmargin=1.4em,itemsep=0.35\baselineskip,topsep=0.25\baselineskip,label=\arabic*.}
+% ETD second-round edits: lists add no space of their own, so the text and
+% the heading after a list stay on the double-spaced grid.
+\setlist[itemize]{leftmargin=1.4em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt,label=\arabic*.}
+% A pinned float keeps one line space above and below it, no more.
+\setlength{\intextsep}{0.5\baselineskip}
 
 % Front-matter page environment that does not reset the page counter.
 \newenvironment{frontmatterpage}{\clearpage\begingroup}{\endgroup\clearpage}
@@ -365,19 +392,19 @@
 
 \clearpage
 \begingroup\doublespacing
-{\centering\normalsize\bfseries\contentsname\par}\vspace{\baselineskip}
-\makeatletter\@starttoc{toc}\makeatother
+{\centering\normalsize\bfseries\contentsname\par}
+\hyphenpenalty=10000\exhyphenpenalty=10000\makeatletter\let\addvspace\@gobble\@starttoc{toc}\makeatother
 \endgroup\clearpage
 
 \begingroup\doublespacing
 \phantomsection\addcontentsline{toc}{chapter}{List of Tables}
-{\centering\normalsize\bfseries\listtablename\par}\vspace{\baselineskip}
+{\centering\normalsize\bfseries\listtablename\par}
 \makeatletter\let\addvspace\@gobble\@starttoc{lot}\makeatother
 \endgroup\clearpage
 
 \begingroup\doublespacing
 \phantomsection\addcontentsline{toc}{chapter}{List of Figures}
-{\centering\normalsize\bfseries\listfigurename\par}\vspace{\baselineskip}
+{\centering\normalsize\bfseries\listfigurename\par}
 \makeatletter\let\addvspace\@gobble\@starttoc{lof}\makeatother
 \endgroup\clearpage
 
@@ -434,7 +461,7 @@
 % as "Chapter A:". The switch is written into the .toc stream instead, so it fires
 % where the appendix entries begin when that file is read back.
 \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Appendix }}
-\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{6.8em}}
+
 \titleformat{\chapter}[block]
   {\normalfont\centering\bfseries\normalsize}
   {Appendix \thechapter:}{0.5em}{}
