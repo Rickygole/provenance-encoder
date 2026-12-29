@@ -31,7 +31,7 @@ Table~\ref{tab:disc-spine} is the summary this section argues through. The
 pipeline has four stages. At the first three, no standard metric was sensitive to
 the defect behind the reported number. 
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \caption{Each Pipeline Stage Under Its Standard Metric and After Its Check}
 \label{tab:disc-spine}
@@ -95,14 +95,14 @@ reported value is an artifact of the initialiser. The rule-type head
 is confounded, its auxiliary target readable from the input features one linear
 layer away, the textbook symptom of leakage \citep{kaufman2012leakage}, which
 vacates the metric without refuting the component. The harm head is untrained, so
-its output range is not a severity score. Because the verdicts differ, research question 3 (RQ3)
+its output range is not a severity score. Because the verdicts differ, Research Question 3
 (Section~``\nameref{sec:m-control-rq3}'') is answered component by component.
 
 \subsection{Evaluation: A Bounded Null}
 
 The evaluation's power bounds what the detector's near-chance ranking shows
-(Section~``\nameref{sec:res-rq4}''). Decontamination did not rescue the ranking and could not have
-inflated much to begin with: the rows sharing subjects with the gold pairs carried the weak
+(Section~``\nameref{sec:res-rq4}''). Decontamination did not rescue the ranking, and the contamination it removed could not have
+inflated the ranking much to begin with: the rows sharing subjects with the gold pairs carried the weak
 labeller's labels and never the pharmacist's. A plain BioMedBERT control model with none of
 ACCORD's credited components has bootstrap intervals on $G_{299}$ and $G_{134}$ that contain
 chance, but its own report reads them as inconclusive under its ceiling of $0.6$ and runs no test
@@ -138,7 +138,7 @@ Chapter~\ref{ch:results}, and their contrast identifies no single one. Swapping 
 Granite 3.3 8B's (\texttt{granite3.3:8b}) and Qwen 3 8B's (\texttt{qwen3:8b})
 positive rates sharply and leaves Llama 3 8B (\texttt{llama3:8b}) within the
 spread between two runs of its own prompt text
-(Section~``\nameref{sec:m-weak},'' Chapter~\ref{ch:method}), and no lowered ratio reaches the public-text ceiling set in advance as the test of
+(Section~``\nameref{sec:m-weak},'' Chapter~\ref{ch:method}), and, under the ambiguous-negative reading, no lowered ratio reaches the public-text ceiling set in advance as the test of
 sufficiency, while reading the ambiguous pairs as confirmed rescales every ratio by one
 constant and changes no model's calls. The absence of an ambiguity gradient in the $8$ local Fisher tests is
 absence of evidence, not calibration.
@@ -165,7 +165,7 @@ over-calling printed row falls below the public-text ceiling after $5$ relabels.
 The usual objection to a negative result in a small clinical sample is that the
 experiment was too small to see anything, and it holds for most such results. The answer
 here is a bound on what the evaluation could have seen: the detector's
-bootstrap interval on $G_{253}$ excludes an area under the receiver operating characteristic curve (AUROC) above $0.7034$ but not a
+bootstrap interval on $G_{253}$ excludes an AUROC above $0.7034$ but not a
 modestly useful model below it.
 That bound comes from a power simulation, not an empirical validation of the clinical
 instrument, and it depends on the decision rule (Section~``\nameref{sec:res-rq4}''): the
@@ -202,8 +202,8 @@ transfer.
 
 \subsection{The Danger Is Concentrated in One Drug Class}
 
-Five of the twelve confirmed contradictions
-are an anticoagulant and all three rated at the scale maximum are
+Five of the 12 confirmed contradictions
+involve an anticoagulant, as do all three rated at the scale maximum
 (Chapter~\ref{ch:results}, Table~\ref{tab:confirmed}). The pool's base rate of $0.0401$ therefore
 averages over a hazard that is not evenly spread. The restricted rate can be computed, and it is
 not resolved: $5$ confirmed among the $62$ annotated pairs mentioning an anticoagulant, or
@@ -264,16 +264,16 @@ evaluated.
 \subsection{No Blinding Was Performed}
 
 The gold standard was produced unblinded.
-Chapter~\ref{ch:method}, Section~``\nameref{sec:m-gold}'' states the three facts on
+Section~``\nameref{sec:m-gold}'' in Chapter~\ref{ch:method} states the three facts on
 record. Nothing here bounds how far that could have
 moved a label, and the single-annotator limitation below compounds it, because no
 second, blinded rater exists to compare against.
 
 \subsection{No Sample Size Justification Exists}
 
-Chapter~\ref{ch:method}, Section~``\nameref{sec:m-gold}'' records that no calculation
+Section~``\nameref{sec:m-gold}'' in Chapter~\ref{ch:method} records that no calculation
 returns a required $n$, that the sampled pairs carry no recorded rationale, and that the
-minimum detectable effect and the power simulation are post hoc sensitivity on an already-fixed $n$. The floors under ``\nameref{sec:conc-future}''
+minimum detectable effect and the power simulation are post hoc sensitivity analyses on an already-fixed $n$. The floors under ``\nameref{sec:conc-future}''
 are the closest this thesis comes to a sample size justification. They were computed after the fact.
 
 \subsection{Mining Recall Is Unknown}
@@ -284,7 +284,7 @@ flags and never what it misses: a contradiction whose drug the extractor failed 
 whose shape no trigger matches, leaves no trace in any count here. Neither the rules' recall nor
 their enrichment is measured.
 
-\subsection{Three of the Twelve Confirmed Rows Are Not Settled by Their Own Justification}
+\subsection{Three of the 12 Confirmed Rows Are Not Settled by Their Own Justification}
 
 Of the $4$ confirmed Rule 3 rows, $3$ carry a parsed percent difference above $100$ because a bolus
 figure is paired against a maintenance figure, so the dose gap that triggered the candidate is a
@@ -295,7 +295,7 @@ them mentions route, form, infusion rate, or monitoring, and only $2$ of the $4$
 magnitude at all, under a fixed vocabulary applied to the stored justifications. The record therefore
 does not settle whether these are dose contradictions or the parser's mismatch read as one. That
 matters directly rather than in principle: the bounded null tips after $1$ or $2$ targeted relabels
-(Section~``\nameref{sec:res-rq4}''), so three unsettled labels among twelve positives are enough to
+(Section~``\nameref{sec:res-rq4}''), so three unsettled labels among 12 positives are enough to
 move it. No relabelling was done, because the annotation is closed and no second rater was available.
 
 \subsection{The Evidence Unit Is One Sentence per Side, With One Exception}
@@ -312,7 +312,7 @@ therefore cannot be confirmed, labelled, or detected under this design.
 
 \subsection{Eight Reported Measures Appear in No Pre-Registration}
 
-Chapter~\ref{ch:method}, Section~``\nameref{sec:m-measures}'' names the eight reported measures that appear in no pre-registration. None is
+Section~``\nameref{sec:m-measures}'' in Chapter~\ref{ch:method} names the eight reported measures that appear in no pre-registration. None is
 registered or on the post hoc list of checks. Several are
 load-bearing columns read as evidence, so the freedom to choose a measure after
 seeing what it returns is not confined to the incidental parts of the tables.
@@ -471,7 +471,7 @@ correlation is used as the better-behaved default
 
 % Set as a longtable, not a float: at double spacing the Note below this
 % table could not fit one page and pushed body text under the folio.
-\begingroup\footnotesize\setlength{\LTpost}{-17.4pt}\setlength{\LTleft}{\fill}\setlength{\LTright}{\fill}
+\begingroup\footnotesize\setstretch{1}\setlength{\LTpost}{-17.4pt}\setlength{\LTleft}{\fill}\setlength{\LTright}{\fill}
 \begin{longtable}{@{}>{\tblragged}p{0.26\linewidth}>{\tblragged}p{0.18\linewidth}>{\tblragged}p{0.44\linewidth}@{}}
 \caption{Internal Threats and What This Thesis Does With Each}
 \label{tab:disc-internal}\\
@@ -505,7 +505,7 @@ Rule identifier in model inputs & Moderate to severe & Shown on the rule-type he
 \addlinespace
 Extraction never validated against human annotation & Moderate to severe & Stated; extraction resolves an overlapping action mention by first-match order among the action classes, so no independent check confirms the assigned class \\
 \addlinespace
-Three of the twelve positives not settled by their own justification & Severe for the bounded null & The $3$ Rule 3 rows whose parsed dose gap exceeds $100$ percent pair a bolus against a maintenance figure; their justifications run $7$ to $15$ words and name no route, form, rate, or monitoring, and the null tips after $1$ or $2$ relabels (Section~``\nameref{sec:disc-limits}'') \\
+Three of the 12 positives not settled by their own justification & Severe for the bounded null & The $3$ Rule 3 rows whose parsed dose gap exceeds $100$ percent pair a bolus against a maintenance figure; their justifications run $7$ to $15$ words and name no route, form, rate, or monitoring, and the null tips after $1$ or $2$ relabels (Section~``\nameref{sec:disc-limits}'') \\
 \end{longtable}
 \endgroup
 \apanote{Severity ranks how much a stated conclusion would change if the threat were
@@ -581,7 +581,7 @@ stage-by-stage audit (Table~\ref{tab:disc-spine}), a marginal feasibility gate t
 a screen and can only rule a pilot out, and a named mining bug pattern, trigger-exemplar dissociation,
 which a one-line assertion catches once the candidate schema records which mention
 fired. Two findings sit alongside those: the danger in the confirmed set is concentrated in one drug
-class, five of twelve rows and all three rated most dangerous being an anticoagulant, and no stage here was designed to be
+class, five of 12 rows and all three rated most dangerous being an anticoagulant, and no stage here was designed to be
 checked against a rule-identity prior, and when the labeller's graded score finally was, it did not
 beat it. None of that shows the task cannot be done. A $253$-pair evaluation resolves only large effects, and its bounded null fails if 1 or 2
 greedily chosen labels are wrong. The next attempt's size is set out in the future work

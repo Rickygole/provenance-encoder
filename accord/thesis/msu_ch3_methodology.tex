@@ -171,9 +171,9 @@ a patient on both sides.  Every split the rebuild and the plain control model dr
 S_{\text{train}} \cap S_{\text{val}} = S_{\text{train}} \cap S_{\text{test}}
 = S_{\text{val}} \cap S_{\text{test}} = \varnothing ,
 \qquad
-S_{\text{train}} \cup S_{\text{val}} \cup S_{\text{test}} = S .
+S_{\text{train}} \cup S_{\text{val}} \cup S_{\text{test}} = S ,
 \end{equation}
- Disjointness by row, or even by admission, is weaker than disjointness by subject, since a subject can contribute one admission to the gold set and another to the weak-labelled pool. The subject-overlap run is that case: gold pairs were removed from its training pool by row only. For that reason the control
+where $S$ is the set of subjects in the corpus and $S_{\text{train}}$, $S_{\text{val}}$, and $S_{\text{test}}$ are the subjects in each split. Disjointness by row, or even by admission, is weaker than disjointness by subject, since a subject can contribute one admission to the gold set and another to the weak-labelled pool. The subject-overlap run is that case: gold pairs were removed from its training pool by row only. For that reason the control
 training pool of Section~``\nameref{sec:m-control-model}'' excludes, by assertion, every weak-label
 row whose subject appears in the gold set.
 
@@ -225,7 +225,7 @@ T_3(a,d) = \exists\,(m_N, m_D):\
 \mathrm{unit}(m_N) = \mathrm{unit}(m_D)\ \wedge\
 \frac{\max - \min}{\max} > \tau ,
 \end{equation}
-with $\tau$ fixed at $0.20$ in the mining implementation. The threshold is untuned and not clinically grounded, since a given
+where $\max$ and $\min$ are the larger and smaller of the two parsed doses, with $\tau$ fixed at $0.20$ in the mining implementation. The threshold is untuned and not clinically grounded, since a given
 proportional change in a statin dose and the same change in a warfarin dose are not comparable
 events. The rebuild's Rule 3 exemplar is the pair achieving the largest proportional difference.
 
@@ -520,7 +520,7 @@ justification.
 A pair was coded ambiguous when the presented evidence did not permit adjudication, rather than
 being forced into a binary that would have converted an evidential limitation into a label
 indistinguishable from a genuine negative. This code is carried by 46 of the 299 annotated pairs, the
-difference between the $287$ and $241$ negative counts of Table~\ref{tab:m-mde} in Section~``\nameref{sec:m-mde}.'' Checks
+difference between the $287$ and $241$ negative counts of $G_{299}$ and $G_{253}$ given in Section~``\nameref{sec:m-mde}.'' Checks
 that touch the gold set are run under both readings, ambiguous pairs retained as negatives in
 $G_{299}$ and excluded in $G_{253}$, with one exception: the decontaminated ensemble was scored with the ambiguous pairs excluded only,
 on $G_{253}$ and its two rule strata, so $G_{253}$ is the single full set it is reported on. Neither reading
@@ -688,7 +688,7 @@ rather than into that sequence, and the table lists it without one.
 Every other check was specified after results were seen. None had a threshold fixed in
 advance. Those checks are the feasibility gate, the ambiguous-positive reading, both tipping-point readings on the
 subject-overlap run, the public sweep decomposition, the choice of average precision as the
-bag-of-words permutation test's headline statistic, the code audits for research question 3 (RQ3), the rule-group
+bag-of-words permutation test's headline statistic, the code audits for Research Question 3, the rule-group
 Fisher test with its exact power, the synthetic assertion fixtures, the Monte Carlo cross-check of the minimum detectable AUROC, the subject-overlap run's threshold sweep, the
 ceiling in the bounded null's definition, and the Spearman tests.
 
@@ -821,7 +821,7 @@ Balanced accuracy, the prevalence-adjusted bias-adjusted kappa, $\kappa$, and th
 discrimination, so a value of any of them is uninterpretable without the value the same statistic
 takes for a trivial predictor on the same margins. No prevalence-dependent metric is reported alone
 here. Each hard-label MCC and $\kappa$ appears beside the ceiling the same statistic can reach on
-identical margins (Section~``\nameref{sec:r-feasgate}''), each average precision beside the
+identical margins (Chapter~\ref{ch:results}, Section~``\nameref{sec:r-feasgate}''), each average precision beside the
 majority-class no-skill line, and an ordering among systems is claimed only if the bootstrap interval
 on the difference excludes zero.
 
@@ -871,10 +871,10 @@ only the power term takes the standard error $\mathrm{SE}(a)$ at the alternative
 \begin{equation}
 a - 0.5 \geq z_{1-\alpha/2}\, \mathrm{SE}_0 + z_{1-\beta}\, \mathrm{SE}(a),
 \end{equation}
-solved for the smallest
+where $1-\beta = 0.80$ is the power, solved for the smallest
 $a$ by search because, as \citet{hanley1982meaning} show, the sampling variance behind $\mathrm{SE}(a)$ depends on
 $a$. The two standard errors are one convention, not two approximations: at $a = 0.5$ that sampling variance
-has $Q_1 = Q_2 = 1/3$ and collapses exactly to $\mathrm{SE}_0$. Since $\mathrm{SE}(a) < \mathrm{SE}_0$ for
+has its two variance terms, $Q_1$ and $Q_2$ in \citet{hanley1982meaning}, equal to $1/3$, so $\mathrm{SE}(a)$ equals $\mathrm{SE}_0$ exactly. Since $\mathrm{SE}(a) < \mathrm{SE}_0$ for
 every $a > 0.5$, dividing the whole effect by $\mathrm{SE}(a)$ alone instead asks it to clear a smaller
 quantity and returns a floor that is too low: on $G_{253}$ that route gives $0.7355$ where the condition
 above gives $0.7382$. A third route takes the standard error at the null in both terms and gives $0.7397$.
@@ -917,7 +917,7 @@ $G_{108}$ & 6 & 102 & 0.1218 & 0.8274 & 0.8064 & \\
 
 The table is an analytic approximation. The power simulation (pre-registered) checks it on a real score distribution in place of the binormal assumption the analytic procedure makes: replicate
 evaluation sets shaped like $G_{253}$ are drawn from the off-the-shelf inference model's scores on
-held-out Stanford Natural Language Inference (SNLI) validation and test items, at a grid of true AUROC values constructed two independent ways, which give different floors (Section~``\nameref{sec:res-rq4}'' reports both), and the power of several rejection rules, including the registered decision rule, is measured.
+held-out Stanford Natural Language Inference (SNLI) validation and test items, at a grid of true AUROC values constructed two independent ways, which give different floors (Chapter~\ref{ch:results}, Section~``\nameref{sec:res-rq4}'' reports both), and the power of several rejection rules, including the registered decision rule, is measured.
 The resolvable AUROC is therefore stated per rule. The simulation reruns the planted positive control, which was invalid
 under its rule because a calibration step accepted an unchecked boundary value, with that
 calibration step corrected and nothing else changed. Four thresholds recur across this thesis and
@@ -1012,4 +1012,4 @@ and the $261$ of $299$ marginal that Chapter~\ref{ch:results} reports. The
 reproducible-labeller retrain (pre-registered) replaces those labels with ones
 regenerated from the committed replication prompt and script on the same pool, so
 the ranking null can be checked without the lost run
-(Section~``\nameref{sec:res-rq4}'').
+(Chapter~\ref{ch:results}, Section~``\nameref{sec:res-rq4}'').
