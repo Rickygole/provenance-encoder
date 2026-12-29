@@ -83,7 +83,9 @@ classes: $5$ anticoagulant, $3$ loop diuretic at $3$ of $61$, $2$ beta blocker a
 one each in antiplatelets at $1$ of $5$ and electrolyte supplements at $1$ of $2$. Every other
 class in the dictionary holds none. What these rows support is a question rather than a design
 change: whether a class-restricted pool would carry a high enough rate to evaluate against, which
-this sample cannot answer.
+this sample cannot answer. Of the 4 dose change rows in Table~\ref{tab:confirmed}, 3 carry a percent difference above 100
+because a bolus figure is paired against a maintenance figure; those are unit and role mismatches
+in the parsed dose, not dose errors of that size.
 
 \begin{table}[H]
 \caption{The 12 Pharmacist-Confirmed Contradictions}
@@ -109,7 +111,7 @@ R4 discharge-side absence & heparin & anticoagulants & 5 & omission \\
 R4 discharge-side absence & potassium & electrolyte supplements & 4 & omission \\
 \bottomrule
 \end{tabular}
-\apanote{All 12 pairs the pharmacist confirmed as contradictions, out of 299 annotated pairs (241 not a contradiction, 46 ambiguous). Rule is the generating rule that put the pair in the annotation pool: R1 same drug with opposite actions across the two notes, R2 two unequal sets of agents of one pharmacologic class, one continued and one ceased, R3 the same drug at doses differing by more than 20 percent, R4 a drug held in the nursing note and absent from the discharge summary. Rule counts are 3, 3, 4 and 2. Drug and class are dictionary terms: the normalised drug name is a member of the extraction dictionary and the class is a fixed hand-written class map of agents, not a standard terminology, so neither is note content. Danger is the pharmacist's ordinal rating, 1 the least and 5 the most clinically dangerous; the 12 ratings have median 2.5 and mean 2.9167, and 4 of 12 are at 4 or above. Conflict type is the coarse reading of the two sides; of the 3 class substitutions, 1 swaps the agent inside the class and 2 read as a class-level instruction set against the same agent, which the rule admits because it requires the two sides' agent sets to be unequal rather than disjoint, so they may overlap on one agent. Of the 4 dose rows, 3 carry a percent difference above 100 because a bolus figure is paired against a maintenance figure; those are unit and role mismatches in the parsed dose, not dose errors of that size. No clinical note text and no patient or admission identifier appears in this table.}
+\apanote{All 12 pairs the pharmacist confirmed as contradictions, out of 299 annotated pairs (241 not a contradiction, 46 ambiguous). Rule is the generating rule that put the pair in the annotation pool: R1 same drug with opposite actions across the two notes, R2 two unequal sets of agents of one pharmacologic class, one continued and one ceased, R3 the same drug at doses differing by more than 20 percent, R4 a drug held in the nursing note and absent from the discharge summary. Rule counts are 3, 3, 4 and 2. Drug and class are dictionary terms: the normalised drug name is a member of the extraction dictionary and the class is a fixed hand-written class map of agents, not a standard terminology, so neither is note content. Danger is the pharmacist's ordinal rating, 1 the least and 5 the most clinically dangerous; the 12 ratings have median 2.5 and mean 2.9167, and 4 of 12 are at 4 or above. Conflict type is the coarse reading of the two sides; of the 3 class substitutions, 1 swaps the agent inside the class and 2 read as a class-level instruction set against the same agent, which the rule admits because it requires the two sides' agent sets to be unequal rather than disjoint, so they may overlap on one agent. No clinical note text and no patient or admission identifier appears in this table.}
 \end{table}
 
 
@@ -634,7 +636,7 @@ already show, and nothing is concluded about scale in either direction.
 \begin{figure}[H]
 \centering
 \caption{Over-Calling Against Model Size in One Open-Weights Family}
-\includegraphics[width=0.98\linewidth]{figures/fig-scale-ladder.pdf}
+\includegraphics[width=0.92\linewidth]{figures/fig-scale-ladder.pdf}
 \label{fig:scale-ladder}
 \apanote{One model family, one identical prompt, and the same $299$ annotated
 pairs at every rung, with each rate taken over the replies that parsed: $298$ of
@@ -662,7 +664,7 @@ post hoc sensitivity analysis on the same calls and involved no second data coll
 carries every ratio measured under this ablation, by model, prompt, and
 ambiguity reading.
 
-\begin{table}[H]
+\begin{table}[!t]
 \caption{Over-Calling by Model, Prompt, and Ambiguity Reading}
 \label{tab:promptamb}
 \centering
@@ -757,6 +759,8 @@ $\kappa$ between $0.22$ and $0.38$: complementary marginals are not per-pair
 coherence, and this figure claims only the marginal. Post hoc descriptive.}
 \end{figure}
 
+% ETD round 3: the reviewer asked for this section to start a new page.
+\clearpage
 \subsection{What the False Positives Land on}
 \label{sec:r-ambiguity}
 
@@ -1359,14 +1363,6 @@ was very good, so the null does not establish that the task is unsolvable.
 It does establish that this pipeline produced a point estimate far below the
 detectable range. The annotation effort a future attempt needs is set out under ``\nameref{sec:conc-future}.''
 
-\begin{figure}[H]
-\centering
-\caption{Minimum Detectable Area Under the Curve by Evaluation Size}
-\includegraphics[width=0.98\linewidth]{figures/fig-power.pdf}
-\label{fig:power}
-\apanote{Minimum detectable AUROC at 80 percent power and two-sided $\alpha$ of 0.05, against the number of positives in the evaluation set. The curve solves the standard Hanley and McNeil condition \citep{hanley1982meaning}, in which the significance term takes the standard error under the null and the power term the standard error at the alternative; the hollow marker is its value at 12 positives, $0.7382$. The short rule left of the guide is a different quantity: the threshold of $0.7355$ fixed before any of these checks were run, which is what they were judged against and is not a claim about sensitivity. At 12 positives the power simulation on a real score distribution gives $0.7466$ for a two-sided Mann-Whitney test and $0.8084$ for the registered decision rule. The shaded region above the curve is what the design could detect at 80 percent power.}
-\end{figure}
-
 The analytic value has two checks. A Monte Carlo check released with this
 thesis draws $5{,}000$ synthetic score sets at $12$ positives and $241$
 negatives from an equal-variance binormal and finds the two-sided Mann-Whitney
@@ -1391,6 +1387,15 @@ gives different 80 percent power crossings, $0.7318$ for the two-sided
 Mann-Whitney test and $0.7939$ for the registered decision rule, against the
 label mixture's $0.7466$ and $0.8084$ above. Both constructions point in the same direction. The label mixture was the registered primary construction and the noise mixture the
 registered secondary one, reported here without being averaged into either floor.
+
+\begin{figure}[!t]
+\centering
+\caption{Minimum Detectable Area Under the Curve by Evaluation Size}
+\includegraphics[width=0.98\linewidth]{figures/fig-power.pdf}
+\label{fig:power}
+\apanote{Minimum detectable AUROC at 80 percent power and two-sided $\alpha$ of 0.05, against the number of positives in the evaluation set. The curve solves the standard Hanley and McNeil condition \citep{hanley1982meaning}, in which the significance term takes the standard error under the null and the power term the standard error at the alternative; the hollow marker is its value at 12 positives, $0.7382$. The short rule left of the guide is a different quantity: the threshold of $0.7355$ fixed before any of these checks were run, which is what they were judged against and is not a claim about sensitivity. At 12 positives the power simulation on a real score distribution gives $0.7466$ for a two-sided Mann-Whitney test and $0.8084$ for the registered decision rule. The shaded region above the curve is what the design could detect at 80 percent power.}
+\end{figure}
+
 
 \subsection{Multiplicity and What Is Not Corrected for}
 \label{sec:r-multiplicity}
