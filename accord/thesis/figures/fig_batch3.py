@@ -372,13 +372,14 @@ def make_fig_answer_polarity():
     ks = [r[4] for r in rows]
     y_note = y0 - len(rows) * pitch + 0.030
     for blk in (f"Shaded: the {amb * 100:.0f} percent of pairs the pharmacist\n"
-                f"coded ambiguous ({n_amb} of {n}). A pair can be neither\n"
-                f"contradictory nor consistent, so the band needs no\n"
-                f"explanation. Below it does.",
-                f"Agreement between the two framings is low for all\n"
-                f"three, kappa {min(ks):.2f} to {max(ks):.2f}. Complementary "
-                f"marginals are\nnot per-pair coherence, and this figure claims "
-                f"only\nthe marginal.",
+                f"coded ambiguous ({n_amb} of {n}). A pair can be\n"
+                f"neither contradictory nor consistent, so the\n"
+                f"band needs no explanation. The region below\n"
+                f"it does.",
+                f"Agreement between the two framings is low for\n"
+                f"all three, kappa {min(ks):.2f} to {max(ks):.2f}. Complementary\n"
+                f"marginals are not per-pair coherence, and this\n"
+                f"figure claims only the marginal.",
                 "Post hoc descriptive. The two prompts ask\ncomplementary "
                 "questions of the same pair and\ndiffer in nothing else."):
         fig.text(X_TXT, y_note, blk, ha="left", va="top", fontsize=T_NOTE,

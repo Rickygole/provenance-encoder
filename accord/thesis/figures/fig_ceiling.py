@@ -250,7 +250,7 @@ def make_fig_ceiling():
     axL.text(0.60, 0.62, "not attainable\non either basis", ha="center",
              va="center", fontsize=T_NOTE, color=BOUND_DEEP, linespacing=1.2)
     axL.set_ylabel("Largest attainable MCC\nagainst the pharmacist",
-                   fontsize=T_AXIS, linespacing=1.3)
+                   fontsize=T_AXIS, linespacing=1.3, labelpad=2.0)
 
     # AUDIT ITEM 8. The two curves were named only in the enlarged right
     # panel; a reader looking at the left panel alone had no way to tell the

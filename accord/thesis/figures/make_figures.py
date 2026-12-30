@@ -914,7 +914,7 @@ def make_fig_exemplar():
     # rows it governs. In figure coordinates they collided with the value
     # column and with the axis label; in data coordinates they cannot.
     t = ax.text(0.018, Y_SPLIT - 0.30,
-                f"On the {n_des:,} rebuilt Rules 1 and 2 candidates",
+                f"On the {n_des:,} rebuilt candidates",
                 ha="left", va="top", color=MUTE, style="italic", zorder=6,
                 **cased(fontsize=T_NOTE))
     case(t, linewidth=3.0)
@@ -989,8 +989,8 @@ def make_fig_exemplar():
     # whole figure would have printed at 0.96 scale. Asserted, so the next edit
     # to this sentence fails the build instead of shrinking the type.
     head = ["Three readings on two substrates put the exemplar defect",
-            f"rate between {cl_lo:.2f} and {cl_hi:.2f}; the fourth, "
-            f"{e_dir:.2f}, fails its own check."]
+            f"rate between {cl_lo:.2f} and {cl_hi:.2f}; the reading of "
+            f"{e_dir:.2f} fails its own check."]
     for line in head:
         assert 0.012 + _wfrac(line, fontsize=T_HEADLINE) < 0.996, \
             f"headline overflows the canvas: {line!r}"

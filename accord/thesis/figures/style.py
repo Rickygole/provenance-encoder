@@ -356,10 +356,10 @@ T_DECK = 9.5           # MUTE, regular
 T_AXIS = 9.5           # INK
 T_TICK = 9.0           # INK
 T_SERIES = 9.0         # that series' DEEP
-T_NOTE = 8.5           # MUTE, italic
+T_NOTE = 9.0           # MUTE, italic
 T_PANEL = 10.0         # INK, italic
 T_CHIP = 9.0           # PAPER, bold
-T_FLOOR = 8.5
+T_FLOOR = 9.0
 
 # ---------------------------------------------------------------------------
 # 5. LINE WEIGHTS. The whole set, no exceptions.
@@ -687,3 +687,23 @@ def wilson_ci(k, n, z=1.959963984540054):
     lo = min(p, max(0.0, (centre - adj) / denom))
     hi = max(p, min(1.0, (centre + adj) / denom))
     return (lo, hi)
+
+
+# SGS handbook: with 12pt Times body text, the smallest type allowed in a
+# figure is 9pt, so every text artist is raised to 9pt at save time.
+import matplotlib.figure as _mfig
+import matplotlib.text as _mtext
+
+_MIN_PT = 9.0
+_savefig_orig = _mfig.Figure.savefig
+
+
+def _savefig_min_pt(self, *args, **kwargs):
+    self.canvas.draw()
+    for t in self.findobj(_mtext.Text):
+        if t.get_text() and t.get_fontsize() < _MIN_PT:
+            t.set_fontsize(_MIN_PT)
+    return _savefig_orig(self, *args, **kwargs)
+
+
+_mfig.Figure.savefig = _savefig_min_pt
